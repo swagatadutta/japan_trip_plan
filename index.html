@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan Winter Escape: 10-Day Itinerary &amp; Tour Guide (Feb 13–22, 2027)</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg-washi: #FAF8F5;
+      --bg-washi-alt: #F2EFE9;
+      --bg-surface: #FFFFFF;
+      --ink-sumi: #1B263B;
+      --ink-body: #2C3647;
+      --ink-muted: #5C677A;
+      --accent-torii: #C84B31;
+      --accent-torii-soft: #FDF1EE;
+      --accent-cedar: #2B5B4A;
+      --accent-cedar-soft: #ECF5F1;
+      --accent-gold: #A97B29;
+      --accent-gold-soft: #FBF5E8;
+      --line-sand: #E3DDD2;
+      --shadow-card: 0 6px 24px -4px rgba(27, 38, 59, 0.06), 0 2px 6px -1px rgba(27, 38, 59, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 9px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-body);
+      background-color: var(--bg-washi);
+      background-image: radial-gradient(var(--line-sand) 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-torii);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .serif-heading {
+      font-family: var(--font-serif);
+      color: var(--ink-sumi);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-torii);
+      margin-bottom: 6px;
+    }
+
+    .section-block {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line-sand);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 34px);
+    }
+
+    .section-subtitle {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    /* ==========================================================================
+       Sticky Top Header & Currency Switcher
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-sand);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-sumi);
+      text-decoration: none;
+    }
+
+    .brand-link:hover {
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--accent-torii);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .brand-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .budget-badge {
+      display: inline-block;
+      background: var(--accent-cedar-soft);
+      color: var(--accent-cedar);
+      border: 1px solid rgba(43, 91, 74, 0.25);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .desktop-nav a {
+      color: var(--ink-muted);
+    }
+
+    .desktop-nav a:hover {
+      color: var(--accent-torii);
+      text-decoration: none;
+    }
+
+    @media (min-width: 920px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      background: var(--bg-washi-alt);
+      border: 1px solid var(--line-sand);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .currency-btn.active {
+      background: var(--ink-sumi);
+      color: #FFFFFF;
+    }
+
+    .currency-btn.active.jpy-active {
+      background: var(--accent-torii);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       Hero Banner
+       ========================================================================== */
+    .hero {
+      padding: 40px 0 48px;
+      background: linear-gradient(180deg, #FFFFFF 0%, rgba(250, 248, 245, 0.85) 100%);
+      border-bottom: 1px solid var(--line-sand);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.55fr 1fr;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-cedar-soft);
+      color: var(--accent-cedar);
+      border: 1px solid rgba(43, 91, 74, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cedar);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.5vw, 46px);
+    }
+
+    .hero h1 span {
+      color: var(--accent-torii);
+    }
+
+    .hero-lead {
+      margin: 0 0 18px;
+      font-size: 15.5px;
+      color: var(--ink-body);
+      max-width: 680px;
+    }
+
+    .route-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 22px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .route-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      padding: 5px 11px;
+      border-radius: 9px;
+      color: var(--ink-sumi);
+    }
+
+    .route-chip.highlight {
+      background: var(--accent-torii-soft);
+      border-color: rgba(200, 75, 49, 0.28);
+      color: var(--accent-torii);
+    }
+
+    .route-arrow {
+      color: var(--accent-torii);
+      font-weight: 700;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .hero-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-sumi);
+      margin-top: 2px;
+    }
+
+    .hero-art-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .art-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line-sand);
+    }
+
+    .art-meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .art-meta-row span:first-child {
+      color: var(--ink-muted);
+    }
+
+    .art-meta-row span:last-child {
+      font-weight: 600;
+      color: var(--ink-sumi);
+    }
+
+    /* ==========================================================================
+       Budget Breakdown Section
+       ========================================================================== */
+    .budget-overview-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .budget-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .budget-total-amount {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-sumi);
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 18px;
+      width: 100%;
+      background: var(--bg-washi-alt);
+      border: 1px solid var(--line-sand);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .budget-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .budget-legend-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .budget-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .budget-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .budget-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-sumi { background: var(--ink-sumi); color: #FFFFFF; }
+    .tag-cedar { background: var(--accent-cedar-soft); color: var(--accent-cedar); }
+    .tag-torii { background: var(--accent-torii-soft); color: var(--accent-torii); }
+    .tag-gold { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .tag-sand { background: var(--bg-washi-alt); color: var(--ink-body); border: 1px solid var(--line-sand); }
+
+    .card-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-sumi);
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink-sumi);
+    }
+
+    .line-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .line-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line-sand);
+    }
+
+    .line-list li:last-child {
+      border-bottom: none;
+    }
+
+    .line-list strong {
+      color: var(--ink-sumi);
+      white-space: nowrap;
+    }
+
+    .card-footnote {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-sand);
+      font-size: 11.5px;
+      color: var(--accent-cedar);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       10-Day Itinerary Controls & Cards
+       ========================================================================== */
+    .itinerary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line-sand);
+      background: var(--bg-washi);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink-sumi);
+      border-color: var(--ink-muted);
+    }
+
+    .filter-btn.active {
+      background: var(--ink-sumi);
+      color: #FFFFFF;
+      border-color: var(--ink-sumi);
+    }
+
+    .view-mode-group {
+      display: inline-flex;
+      background: var(--bg-washi-alt);
+      border: 1px solid var(--line-sand);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-torii);
+      color: #FFFFFF;
+    }
+
+    .utility-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--line-sand);
+      background: var(--bg-surface);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+    }
+
+    .ghost-btn:hover {
+      background: var(--bg-washi-alt);
+    }
+
+    .day-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .day-trigger {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .day-trigger:hover {
+      background: rgba(250, 248, 245, 0.75);
+    }
+
+    .day-trigger-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .day-date {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .day-city-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--bg-washi-alt);
+      border: 1px solid var(--line-sand);
+      color: var(--ink-sumi);
+    }
+
+    .day-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      color: var(--ink-sumi);
+    }
+
+    .chevron-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-washi-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sumi);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .chevron-box.open {
+      transform: rotate(180deg);
+      background: var(--ink-sumi);
+      color: #FFFFFF;
+    }
+
+    .day-body {
+      padding: 4px 20px 20px;
+      border-top: 1px solid var(--line-sand);
+    }
+
+    .day-summary {
+      margin: 12px 0 14px;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .period-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .period-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .period-box {
+      background: var(--bg-washi);
+      border: 1px solid var(--line-sand);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 13px;
+    }
+
+    .period-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .period-label.am { color: var(--accent-cedar); }
+    .period-label.pm { color: var(--accent-torii); }
+    .period-label.ev { color: var(--ink-sumi); }
+
+    .guide-narrative-box {
+      background: var(--accent-gold-soft);
+      border: 1px solid rgba(169, 123, 41, 0.28);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .guide-narrative-title {
+      font-weight: 700;
+      color: var(--ink-sumi);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 780px) {
+      .flow-grid {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .flow-box {
+      background: var(--bg-washi);
+      border: 1px solid var(--line-sand);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .flow-steps {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .flow-steps li {
+      margin-bottom: 5px;
+    }
+
+    .warning-banner {
+      background: var(--accent-torii-soft);
+      border: 1px solid rgba(200, 75, 49, 0.3);
+      color: var(--ink-sumi);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    .warning-banner strong {
+      color: var(--accent-torii);
+    }
+
+    .day-footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-cedar-soft);
+      border: 1px solid rgba(43, 91, 74, 0.2);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--ink-body);
+    }
+
+    /* ==========================================================================
+       Hotels, Restaurants & Transit Tables
+       ========================================================================== */
+    .hotels-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .hotels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .hotel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .konbini-box {
+      background: var(--accent-cedar-soft);
+      border: 1px solid rgba(43, 91, 74, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      margin: 12px 0;
+    }
+
+    .konbini-box strong {
+      color: var(--accent-cedar);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .action-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-sand);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--ink-sumi);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-torii);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-washi);
+      color: var(--ink-sumi);
+      border: 1px solid var(--line-sand);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-torii);
+      color: var(--accent-torii);
+      text-decoration: none;
+    }
+
+    .city-dining-group {
+      margin-bottom: 24px;
+    }
+
+    .city-dining-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-sand);
+      color: var(--ink-sumi);
+    }
+
+    .resto-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .resto-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .resto-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .resto-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resto-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink-sumi);
+      margin: 0 0 4px;
+    }
+
+    .resto-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    .resto-note {
+      font-size: 12.5px;
+      color: var(--ink-body);
+      margin: 0;
+    }
+
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: var(--bg-washi-alt);
+      color: var(--ink-sumi);
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-sand);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line-sand);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .luggage-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-washi) 100%);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    .luggage-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .luggage-steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 13px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ink-sumi);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    /* ==========================================================================
+       Categorized 18-Item To-Do Checklist
+       ========================================================================== */
+    .checklist-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-sand);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-washi-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--line-sand);
+      margin: 12px 0 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-cedar);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .checklist-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-sand);
+      background: var(--bg-washi);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .todo-item:hover {
+      background: #FFFFFF;
+    }
+
+    .todo-item.done {
+      background: var(--accent-cedar-soft);
+      border-color: rgba(43, 91, 74, 0.28);
+    }
+
+    .todo-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent-cedar);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .todo-cat-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-torii);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .todo-timing {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-cedar);
+    }
+
+    .todo-text {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-sumi);
+      font-weight: 500;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-washi-alt);
+      padding: 28px 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Top Header with CAD / JPY Currency Switcher -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">冬</span>
+        <div>
+          <span class="brand-title">Japan Winter Escape</span>
+          <span class="brand-meta">
+            <span>Sat, Feb 13 – Mon, Feb 22, 2027</span>
+            <span class="budget-badge" data-cad="3000">$3,000 CAD Ground Budget</span>
+          </span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#budget">Budget</a>
+        <a href="#itinerary">10-Day Guides</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#transit">Transit &amp; Bags</a>
+        <a href="#checklist">Checklist</a>
+      </nav>
+
+      <div class="currency-toggle" role="group" aria-label="Switch display currency between CAD and JPY">
+        <button type="button" id="btn-cad" class="currency-btn active" onclick="setCurrency('CAD')">CAD $</button>
+        <button type="button" id="btn-jpy" class="currency-btn" onclick="setCurrency('JPY')">JPY ¥</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Overview -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="hero-dot"></span>
+          Chill Winter Pace · Clear Mt. Fuji &amp; Early Plum Blossoms
+        </div>
+        <h1 class="serif-heading">Japan Winter Escape: <span>10 Days of Slow Travel</span></h1>
+        <p class="hero-lead">
+          A relaxed, luggage-smart February itinerary for two travelers moving from <strong>Tokyo</strong> to <strong>Hakone</strong>, <strong>Kyoto</strong>, <strong>Nara</strong>, and <strong>Osaka</strong> within a <strong data-cad="3000">$3,000 CAD</strong> ground budget, followed by an onward flight from <strong>Kansai (KIX) to Kolkata (CCU)</strong>.
+        </p>
+
+        <div class="route-strip" aria-label="Trip route">
+          <span class="route-chip">Arrival: Sat, Feb 13</span>
+          <span class="route-arrow">→</span>
+          <span class="route-chip">Tokyo (4N)</span>
+          <span class="route-arrow">→</span>
+          <span class="route-chip">Hakone (1N)</span>
+          <span class="route-arrow">→</span>
+          <span class="route-chip">Kyoto (3N)</span>
+          <span class="route-arrow">→</span>
+          <span class="route-chip">Nara &amp; Osaka (1N)</span>
+          <span class="route-arrow">→</span>
+          <span class="route-chip highlight">KIX → Kolkata (CCU)</span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-label">Dates</div>
+            <div class="stat-value">Feb 13–22, 2027</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Travelers</div>
+            <div class="stat-value">2 Adults (1 Room)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Ground Budget</div>
+            <div class="stat-value" style="color: var(--accent-cedar);" data-cad="3000">$3,000 CAD</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Luggage Plan</div>
+            <div class="stat-value">Takkyubin Shipped</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art-card">
+        <svg viewBox="0 0 340 175" width="100%" height="auto" style="border-radius: 14px; border: 1px solid #E3DDD2; background: linear-gradient(180deg, #F5EFE4 0%, #FAF8F5 100%); display: block;" aria-hidden="true">
+          <circle cx="262" cy="48" r="22" fill="#C84B31" opacity="0.9" />
+          <rect x="28" y="34" width="68" height="6" rx="3" fill="#E3DDD2" />
+          <rect x="46" y="46" width="46" height="5" rx="2.5" fill="#E3DDD2" />
+          <path d="M22 155 L126 56 Q140 46 154 56 L258 155 Z" fill="#2B5B4A" />
+          <path d="M126 56 Q140 46 154 56 L176 78 L162 73 L151 83 L140 72 L128 82 L117 73 L104 78 Z" fill="#FFFFFF" />
+          <rect x="0" y="142" width="340" height="33" fill="#FAF8F5" opacity="0.88" />
+          <g transform="translate(228, 104)">
+            <rect x="0" y="5" width="66" height="5" rx="2" fill="#C84B31" />
+            <rect x="6" y="15" width="54" height="4" rx="1.5" fill="#C84B31" />
+            <rect x="13" y="9" width="5" height="44" fill="#C84B31" />
+            <rect x="48" y="9" width="5" height="44" fill="#C84B31" />
+          </g>
+        </svg>
+
+        <div style="margin-top: 12px;">
+          <div class="art-meta-row">
+            <span>Exchange Rate</span>
+            <span>1 CAD = 112.19 JPY</span>
+          </div>
+          <div class="art-meta-row">
+            <span>Holiday Window</span>
+            <span style="color: var(--accent-cedar);">Clear of Feb 11 &amp; Feb 23</span>
+          </div>
+          <div class="art-meta-row">
+            <span>Breakfast Strategy</span>
+            <span>24h Konbini + Local Cafés</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Proportional Budget Breakdown (~$3,000 CAD for 2 People) -->
+  <section id="budget" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Ground Budget for 2 People</span>
+          <h2 class="serif-heading section-title">Proportional Allocation (~<span data-cad="3000">$3,000 CAD</span>)</h2>
+          <p class="section-subtitle">
+            Room-only hotel bookings paired with <em>konbini</em> breakfasts and casual local dining keep your full 10-day Japan spend right around <strong data-cad="3000">$3,000 CAD</strong>.
+          </p>
+        </div>
+        <div class="tag-pill tag-sand" id="currency-status-pill">Showing: CAD ($ Canadian Dollars)</div>
+      </div>
+
+      <div class="budget-overview-card">
+        <div class="budget-top-line">
+          <span style="font-weight: 700; color: var(--ink-sumi);">Total 10-Day Ground Budget (2 Travelers)</span>
+          <span class="budget-total-amount" data-cad="3000">$3,000 CAD</span>
+        </div>
+
+        <div class="stacked-bar" role="img" aria-label="Proportional budget breakdown bar">
+          <div class="bar-seg" style="width: 47.67%; background: #1B263B;" title="Room-Only Hotels: ~$1,430 CAD (47.7%)"></div>
+          <div class="bar-seg" style="width: 21.40%; background: #2B5B4A;" title="Trains, Subways & Airport Rail: ~$642 CAD (21.4%)"></div>
+          <div class="bar-seg" style="width: 21.67%; background: #C84B31;" title="Konbini Breakfasts & Casual Dining: ~$650 CAD (21.7%)"></div>
+          <div class="bar-seg" style="width: 4.17%; background: #A97B29;" title="Attractions & Temple Entries: ~$125 CAD (4.2%)"></div>
+          <div class="bar-seg" style="width: 3.93%; background: #5C677A;" title="Yamato Takkyubin & eSIMs: ~$118 CAD (3.9%)"></div>
+          <div class="bar-seg" style="width: 1.16%; background: #9C9488;" title="Municipal & Onsen Taxes: ~$35 CAD (1.2%)"></div>
+        </div>
+
+        <div class="budget-legend-grid">
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #1B263B;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">Hotels (47.7%)</div>
+              <div style="color: var(--ink-muted);" data-cad="1430">~$1,430 CAD</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #2B5B4A;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">Transit (21.4%)</div>
+              <div style="color: var(--ink-muted);" data-cad="642">~$642 CAD</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #C84B31;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">Food &amp; Konbini (21.7%)</div>
+              <div style="color: var(--ink-muted);" data-cad="650">~$650 CAD</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #A97B29;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">Attractions (4.2%)</div>
+              <div style="color: var(--ink-muted);" data-cad="125">~$125 CAD</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #5C677A;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">Luggage &amp; eSIM (3.9%)</div>
+              <div style="color: var(--ink-muted);" data-cad="118">~$118 CAD</div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch" style="background: #9C9488;"></span>
+            <div>
+              <div style="font-weight: 700; color: var(--ink-sumi);">City Taxes (1.2%)</div>
+              <div style="color: var(--ink-muted);" data-cad="35">~$35 CAD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-cards-grid">
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-sumi">9 Nights · Room-Only</span>
+              <span class="card-price" data-cad="1430">~$1,430 CAD</span>
+            </div>
+            <h3>Room-Only Hotels</h3>
+            <ul class="line-list">
+              <li><span>Sotetsu Fresa Inn Ueno-Okachimachi (4N)</span><strong data-cad="615">~$615 CAD</strong></li>
+              <li><span>Hakone Pax Yoshino (1N)</span><strong data-cad="320">~$320 CAD</strong></li>
+              <li><span>Via Inn Prime Kyotoeki Hachijoguchi (3N)</span><strong data-cad="395">~$395 CAD</strong></li>
+              <li><span>Sotetsu Fresa Inn Osaka-Namba (1N)</span><strong data-cad="100">~$100 CAD</strong></li>
+            </ul>
+          </div>
+          <div class="card-footnote">Saves ~$292 CAD vs. breakfast-included quotes.</div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-cedar">Trains, Metro &amp; Airport</span>
+              <span class="card-price" data-cad="642">~$642 CAD</span>
+            </div>
+            <h3>Trains, Subways &amp; Airport Rail</h3>
+            <ul class="line-list">
+              <li><span>Airport Rails, Romancecar, Freepass, Shinkansen, Nara &amp; Rapi:t</span><strong data-cad="462">~$462 CAD</strong></li>
+              <li><span>In-City Subways, JR Loops &amp; Buses via IC Card</span><strong data-cad="180">~$180 CAD</strong></li>
+            </ul>
+          </div>
+          <div class="card-footnote">No domestic flights; point-to-point tickets save vs. JR Pass.</div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-torii">10 Days · 2 Adults</span>
+              <span class="card-price" data-cad="650">~$650 CAD</span>
+            </div>
+            <h3>Konbini Breakfasts &amp; Casual Dining</h3>
+            <ul class="line-list">
+              <li><span>9 Konbini Breakfasts (onigiri, egg sando, coffee)</span><strong data-cad="100">~$100 CAD</strong></li>
+              <li><span>10 Days Casual Lunches, Dinners &amp; Street Bites</span><strong data-cad="550">~$550 CAD</strong></li>
+            </ul>
+          </div>
+          <div class="card-footnote">Anchors on ~¥620/person breakfast + ~¥3,100/person/day meals.</div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-sand">Bags &amp; Data</span>
+              <span class="card-price" data-cad="118">~$118 CAD</span>
+            </div>
+            <h3>Yamato Takkyubin &amp; eSIMs</h3>
+            <ul class="line-list">
+              <li><span>Yamato Takkyubin (2 large bags Tokyo → Kyoto)</span><strong data-cad="60">~$60 CAD</strong></li>
+              <li><span>2 × 10-Day Japan Data eSIMs</span><strong data-cad="58">~$58 CAD</strong></li>
+            </ul>
+          </div>
+          <div class="card-footnote">Keeps Hakone and intercity transfers completely hands-free.</div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-gold">Sightseeing</span>
+              <span class="card-price" data-cad="125">~$125 CAD</span>
+            </div>
+            <h3>Attractions &amp; Temple Entries</h3>
+            <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--ink-muted);">
+              Covers Shibuya Sky sunset entry, Kinkaku-ji, Tenryu-ji, Todai-ji Great Buddha, Osaka Castle keep, and Nara deer crackers. Senso-ji, Meiji Jingu, and Fushimi Inari are free.
+            </p>
+          </div>
+          <div class="card-footnote">Includes paid admission buffer for 2 travelers.</div>
+        </div>
+
+        <div class="info-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-sand">Check-In</span>
+              <span class="card-price" data-cad="35">~$35 CAD</span>
+            </div>
+            <h3>Municipal &amp; Onsen Taxes</h3>
+            <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--ink-muted);">
+              Local city lodging taxes (¥100–¥200/person/night in Tokyo, Kyoto &amp; Osaka) plus Hakone's ¥150/person hot spring bathing tax settled at hotel reception.
+            </p>
+          </div>
+          <div class="card-footnote">Budgeted separately so check-in never surprises you.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive 10-Day Itinerary (Full Day Guides + Transit, Walk & Eat Flow) -->
+  <section id="itinerary" class="section-block" style="background: rgba(255, 255, 255, 0.55);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Saturday, Feb 13 – Monday, Feb 22, 2027</span>
+          <h2 class="serif-heading section-title">Interactive 10-Day Itinerary &amp; Tour Guides</h2>
+          <p class="section-subtitle">
+            Switch between <strong>Full Day Guides</strong> (schedule + tour guide narrative, stop tips &amp; reminders) and <strong>Transit, Walk &amp; Eat Flow</strong> (step-by-step movement, meal stops &amp; closure warnings).
+          </p>
+        </div>
+
+        <div class="utility-actions">
+          <button type="button" class="ghost-btn" onclick="setAllDaysExpanded(true)">Expand All</button>
+          <button type="button" class="ghost-btn" onclick="setAllDaysExpanded(false)">Collapse All</button>
+        </div>
+      </div>
+
+      <div class="itinerary-toolbar">
+        <div class="filter-pills" role="tablist" aria-label="Filter itinerary by city">
+          <button type="button" class="filter-btn active" data-city="All" onclick="selectCityFilter('All')">All</button>
+          <button type="button" class="filter-btn" data-city="Tokyo" onclick="selectCityFilter('Tokyo')">Tokyo</button>
+          <button type="button" class="filter-btn" data-city="Hakone" onclick="selectCityFilter('Hakone')">Hakone</button>
+          <button type="button" class="filter-btn" data-city="Kyoto" onclick="selectCityFilter('Kyoto')">Kyoto</button>
+          <button type="button" class="filter-btn" data-city="Nara" onclick="selectCityFilter('Nara')">Nara</button>
+          <button type="button" class="filter-btn" data-city="Osaka" onclick="selectCityFilter('Osaka')">Osaka</button>
+        </div>
+
+        <div class="view-mode-group" role="group" aria-label="Itinerary view mode">
+          <button type="button" id="mode-guide-btn" class="mode-btn active" onclick="setItineraryMode('guide')">Full Day Guides</button>
+          <button type="button" id="mode-flow-btn" class="mode-btn" onclick="setItineraryMode('flow')">Transit, Walk &amp; Eat Flow</button>
+        </div>
+      </div>
+
+      <div id="itinerary-container" class="day-stack"></div>
+    </div>
+  </section>
+
+  <!-- 4. Room-Only Hotels & Konbini Access -->
+  <section id="hotels" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">9 Nights · Room-Only Rates</span>
+          <h2 class="serif-heading section-title">Hotels &amp; Convenience Store (*Konbini*) Guide</h2>
+          <p class="section-subtitle">
+            All four properties have staffed desks for Yamato luggage shipping and sit right next to or inside 24-hour convenience stores for easy mornings.
+          </p>
+        </div>
+      </div>
+
+      <div class="hotels-grid">
+        <!-- Hotel 1: Tokyo -->
+        <article class="hotel-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-sumi">Nights 1–4 · 4 Nights</span>
+              <span class="card-price" data-cad="615">~$615 CAD</span>
+            </div>
+            <h3 class="serif-heading" style="font-size: 19px; margin: 0 0 4px;">Sotetsu Fresa Inn Ueno-Okachimachi</h3>
+            <p style="margin: 0; font-size: 12.5px; color: var(--accent-cedar); font-weight: 600;">
+              Check-in: Sat, Feb 13, 2027 · Check-out: Wed, Feb 17, 2027
+            </p>
+            <div class="konbini-box">
+              <strong>Konbini Access (1–2 min walk):</strong>
+              7-Eleven (Taito Ueno 2-chome), FamilyMart (Ueno Nakamachi St.), and Lawson within ~150m.
+            </div>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">
+              3-minute walk from JR Okachimachi / Ueno Park, smooth Skyliner link from Narita, and easy front-desk handoff for your Feb 16 Kyoto suitcase shipment.
+            </p>
+          </div>
+          <div class="action-links-row">
+            <a href="https://en.sotetsu-hotels.com/fresa-inn/okachimachi/" target="_blank" rel="noopener noreferrer" class="btn-primary">Official Booking ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Ueno-Okachimachi+Tokyo" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Hotel 2: Hakone -->
+        <article class="hotel-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-cedar">Night 5 · 1 Night</span>
+              <span class="card-price" data-cad="320">~$320 CAD</span>
+            </div>
+            <h3 class="serif-heading" style="font-size: 19px; margin: 0 0 4px;">Hakone Pax Yoshino</h3>
+            <p style="margin: 0; font-size: 12.5px; color: var(--accent-cedar); font-weight: 600;">
+              Check-in: Wed, Feb 17, 2027 · Check-out: Thu, Feb 18, 2027
+            </p>
+            <div class="konbini-box">
+              <strong>Konbini Access (At Hakone-Yumoto Station):</strong>
+              24-hour 7-Eleven beside Hakone-Yumoto Station (where you arrive and catch the 5-min shuttle/walk), plus an in-house hotel shop (7:30 AM–9:30 PM).
+            </div>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">
+              Wednesday stay avoids weekend hot-spring price spikes, pairs indoor/open-air <em>onsen</em> soaking with mountain scenery, and sets up an easy morning run to Odawara.
+            </p>
+          </div>
+          <div class="action-links-row">
+            <a href="https://www.pax-yoshino.com/en/" target="_blank" rel="noopener noreferrer" class="btn-primary">Official Booking ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hakone+Pax+Yoshino+Hakone+Kanagawa" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Hotel 3: Kyoto -->
+        <article class="hotel-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-torii">Nights 6–8 · 3 Nights</span>
+              <span class="card-price" data-cad="395">~$395 CAD</span>
+            </div>
+            <h3 class="serif-heading" style="font-size: 19px; margin: 0 0 4px;">Via Inn Prime Kyotoeki Hachijoguchi</h3>
+            <p style="margin: 0; font-size: 12.5px; color: var(--accent-cedar); font-weight: 600;">
+              Check-in: Thu, Feb 18, 2027 · Check-out: Sun, Feb 21, 2027
+            </p>
+            <div class="konbini-box">
+              <strong>Konbini Access (1st Floor Inside Building):</strong>
+              24-hour 7-Eleven right on the ground floor with internal lobby access—grab breakfast without stepping into cold February air.
+            </div>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">
+              2-minute flat walk from Kyoto Station Hachijo Exit, ideal for claiming your forwarded India suitcases on Feb 18 and hopping onto Fushimi Inari or Osaka trains.
+            </p>
+          </div>
+          <div class="action-links-row">
+            <a href="https://www.viainn.com/en/kyoto-h/" target="_blank" rel="noopener noreferrer" class="btn-primary">Official Booking ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Via+Inn+Prime+Kyotoeki+Hachijoguchi+Kyoto" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Maps ↗</a>
+          </div>
+        </article>
+
+        <!-- Hotel 4: Osaka -->
+        <article class="hotel-card">
+          <div>
+            <div class="card-head-row">
+              <span class="tag-pill tag-sumi">Night 9 · 1 Night</span>
+              <span class="card-price" data-cad="100">~$100 CAD</span>
+            </div>
+            <h3 class="serif-heading" style="font-size: 19px; margin: 0 0 4px;">Sotetsu Fresa Inn Osaka-Namba</h3>
+            <p style="margin: 0; font-size: 12.5px; color: var(--accent-cedar); font-weight: 600;">
+              Check-in: Sun, Feb 21, 2027 · Check-out: Mon, Feb 22, 2027
+            </p>
+            <div class="konbini-box">
+              <strong>Konbini Access (1st Floor Inside Building):</strong>
+              24-hour FamilyMart right on the ground floor beside the entrance, plus microwave &amp; hot water in the 2nd-floor lobby.
+            </div>
+            <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">
+              Minutes from Namba dining &amp; Kintetsu trains to Nara, with a flat 2-minute walk to Nankai Namba Station for your direct airport express to Kansai (KIX) for Kolkata.
+            </p>
+          </div>
+          <div class="action-links-row">
+            <a href="https://en.sotetsu-hotels.com/fresa-inn/namba-ekimae/" target="_blank" rel="noopener noreferrer" class="btn-primary">Official Booking ↗</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Sotetsu+Fresa+Inn+Osaka-Namba+Osaka" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Maps ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Local Restaurant Directory -->
+  <section id="restaurants" class="section-block" style="background: rgba(255, 255, 255, 0.55);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Casual &amp; Budget-Friendly</span>
+          <h2 class="serif-heading section-title">Local Restaurant Directory</h2>
+          <p class="section-subtitle">
+            Curated neighborhood eateries aligned with your walking/train routes and <strong data-cad="650">~$650 CAD</strong> food &amp; <em>konbini</em> allowance. Always check day-of-week hours before lining up.
+          </p>
+        </div>
+      </div>
+
+      <div id="restaurants-container"></div>
+    </div>
+  </section>
+
+  <!-- 6. Transit, Yamato Takkyubin Luggage Forwarding & Bag Storage -->
+  <section id="transit" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Movement &amp; Luggage</span>
+          <h2 class="serif-heading section-title">Transit, Yamato Takkyubin &amp; Bag Storage Guide</h2>
+          <p class="section-subtitle">
+            Tap a digital Suica/PASMO/ICOCA card for everyday subways and buses, reserve express legs ahead, and ship heavy India suitcases ahead of Hakone.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Leg</th>
+              <th>Rail / Service</th>
+              <th>Time</th>
+              <th>Booking &amp; Map Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sat, Feb 13</strong> · Airport → Ueno</td>
+              <td>Keisei Skyliner (from NRT) or Monorail/Keikyu (from HND)</td>
+              <td>35–41 min</td>
+              <td>
+                <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/en/" target="_blank" rel="noopener noreferrer">Skyliner e-Ticket ↗</a> ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Keisei+Ueno+Station+Tokyo" target="_blank" rel="noopener noreferrer">Ueno Map ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Wed, Feb 17</strong> · Shinjuku → Hakone</td>
+              <td>Odakyu <em>Romancecar</em> + 2-Day Hakone Freepass</td>
+              <td>~85 min</td>
+              <td>
+                <a href="https://www.web-odakyu.com/e-romancecar/?language=en" target="_blank" rel="noopener noreferrer">e-Romancecar ↗</a> ·
+                <a href="https://odakyu-global.com/passes/hakone-freepass/" target="_blank" rel="noopener noreferrer">Freepass ↗</a> ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Hakone-Yumoto+Station+Kanagawa" target="_blank" rel="noopener noreferrer">Yumoto Map ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Thu, Feb 18</strong> · Hakone → Kyoto</td>
+              <td>Local train to Odawara → Tokaido Shinkansen (<em>Hikari/Kodama</em>)</td>
+              <td>~2.5 hrs</td>
+              <td>
+                <a href="https://smart-ex.jp/en/lp/app/" target="_blank" rel="noopener noreferrer">SmartEX ↗</a> ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Odawara+Station+Kanagawa" target="_blank" rel="noopener noreferrer">Odawara Map ↗</a> ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station+Hachijo+Exit" target="_blank" rel="noopener noreferrer">Kyoto Stn Map ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sun, Feb 21</strong> · Kyoto → Osaka</td>
+              <td>JR Special Rapid → Osaka Metro Midosuji to Namba</td>
+              <td>~40 min</td>
+              <td>
+                Tap IC card ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Namba+Station+Osaka" target="_blank" rel="noopener noreferrer">Namba Map ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Sun, Feb 21</strong> · Osaka ↔ Nara</td>
+              <td>Kintetsu Nara Line Rapid Express (from Osaka-Namba)</td>
+              <td>~38 min</td>
+              <td>
+                Tap IC card ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Kintetsu-Nara+Station+Nara" target="_blank" rel="noopener noreferrer">Kintetsu-Nara Map ↗</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Mon, Feb 22</strong> · Namba → KIX Airport</td>
+              <td>Nankai <em>Rapi:t</em> Airport Express to Kansai Terminal 1</td>
+              <td>38 min</td>
+              <td>
+                <a href="https://www.nankai.co.jp/en_railway/ticket/rapit" target="_blank" rel="noopener noreferrer">Nankai Rapi:t ↗</a> ·
+                <a href="https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport+Terminal+1" target="_blank" rel="noopener noreferrer">KIX Map ↗</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Yamato Takkyubin Luggage Forwarding Protocol -->
+      <div class="luggage-box">
+        <div class="card-head-row" style="margin-bottom: 4px;">
+          <div>
+            <span class="tag-pill tag-torii">India-Bound Suitcase Protocol</span>
+            <h3 class="serif-heading" style="font-size: 20px; margin: 8px 0 0;">Yamato Transport (<em>Takkyubin</em>) Luggage Forwarding</h3>
+          </div>
+          <a href="https://www.kuronekoyamato.co.jp/ytc/en/send/services/bothways/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Yamato Official Guide ↗</a>
+        </div>
+
+        <div class="luggage-steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h4 style="margin: 0 0 5px; font-size: 14px; color: var(--ink-sumi);">Tue, Feb 16 (By 5:00 PM)</h4>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Bring your large Kolkata-bound suitcases to reception at <strong>Sotetsu Fresa Inn Ueno-Okachimachi</strong> before <strong>5:00 PM</strong>. Staff complete the Yamato waybill (up to 200 cm L+W+H / 30 kg, ~$30 CAD/bag).
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num" style="background: var(--accent-cedar);">2</span>
+            <h4 style="margin: 0 0 5px; font-size: 14px; color: var(--ink-sumi);">Wed, Feb 17 (Hakone Light)</h4>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Travel into Hakone with only a compact overnight pack—keeping passports, medications, chargers, and permitted carry-on items with you.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num" style="background: var(--accent-torii);">3</span>
+            <h4 style="margin: 0 0 5px; font-size: 14px; color: var(--ink-sumi);">Thu, Feb 18 (Kyoto Arrival)</h4>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Pick up your forwarded bags at <strong>Via Inn Prime Kyotoeki Hachijoguchi</strong> upon arrival. Confirm delivery date alignment with reception when dropping off in Tokyo.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bag Storage & Coin Lockers -->
+      <div class="info-card">
+        <div class="card-head-row">
+          <span class="tag-pill tag-cedar">Day-Bag &amp; Check-Out Storage</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--ink-muted);">Feb 21–22 Transition</span>
+        </div>
+        <h3>Bag Storage &amp; Coin Lockers</h3>
+        <p style="margin: 0; font-size: 13px; color: var(--ink-muted);">
+          On <strong>Sun, Feb 21</strong>, drop bags at <strong>Sotetsu Fresa Inn Osaka-Namba</strong> before heading to Nara (or use large station coin lockers). On <strong>Mon, Feb 22</strong>, store bags with your Namba hotel bell desk or Namba Station lockers while walking Osaka Castle and Dotonbori before taking the Nankai <em>Rapi:t</em> to KIX.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Expanded 18-Item, 5-Category To-Do Checklist -->
+  <section id="checklist" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">18 Action Items · 5 Categories</span>
+          <h2 class="serif-heading section-title">Pre-Trip &amp; On-the-Ground To-Do Checklist</h2>
+          <p class="section-subtitle">
+            Filter by category and check items off as you go. Progress saves automatically in your browser.
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="tag-pill tag-cedar" id="checklist-counter">0 / 18 Completed</span>
+          <button type="button" class="ghost-btn" onclick="resetTodoList()">Reset All</button>
+        </div>
+      </div>
+
+      <div class="checklist-panel">
+        <div class="filter-pills" role="tablist" aria-label="Filter checklist by category">
+          <button type="button" class="filter-btn active" data-todo-cat="All" onclick="selectTodoCategory('All')">All (18)</button>
+          <button type="button" class="filter-btn" data-todo-cat="Bookings & Tickets" onclick="selectTodoCategory('Bookings & Tickets')">Bookings &amp; Tickets</button>
+          <button type="button" class="filter-btn" data-todo-cat="India Visa & Flight Prep" onclick="selectTodoCategory('India Visa & Flight Prep')">India Visa &amp; Flight Prep</button>
+          <button type="button" class="filter-btn" data-todo-cat="Cash / eSIM / IC Cards" onclick="selectTodoCategory('Cash / eSIM / IC Cards')">Cash / eSIM / IC Cards</button>
+          <button type="button" class="filter-btn" data-todo-cat="Winter / Onsen / Dining Prep" onclick="selectTodoCategory('Winter / Onsen / Dining Prep')">Winter / Onsen / Dining Prep</button>
+          <button type="button" class="filter-btn" data-todo-cat="Transit / Luggage / Bag Storage" onclick="selectTodoCategory('Transit / Luggage / Bag Storage')">Transit / Luggage / Bag Storage</button>
+        </div>
+
+        <div class="progress-bar-track" aria-hidden="true">
+          <div id="checklist-progress-bar" class="progress-bar-fill"></div>
+        </div>
+
+        <div id="checklist-list" class="checklist-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="brand-mark" style="width: 28px; height: 28px; font-size: 13px; border-radius: 8px;">冬</span>
+        <strong style="color: var(--ink-sumi);">Japan Winter Escape · Feb 13–22, 2027</strong>
+      </div>
+      <div>
+        Tokyo → Hakone → Kyoto → Nara → Osaka → Kolkata (CCU) · 2 Travelers · <span data-cad="3000">$3,000 CAD</span> Ground Budget
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ========================================================================
+       1. Currency Converter (1 CAD = 112.19 JPY)
+       ======================================================================== */
+    const CAD_TO_JPY_RATE = 112.19;
+    let activeCurrency = 'CAD';
+
+    function formatMoneyFromCad(cadAmount, currency) {
+      const numericCad = Number(cadAmount);
+      if (currency === 'CAD') {
+        return '$' + numericCad.toLocaleString('en-CA') + ' CAD';
+      }
+      const roundedJpy = Math.round((numericCad * CAD_TO_JPY_RATE) / 10) * 10;
+      return '¥' + roundedJpy.toLocaleString('en-US') + ' JPY';
+    }
+
+    function setCurrency(currency) {
+      activeCurrency = currency;
+      const btnCad = document.getElementById('btn-cad');
+      const btnJpy = document.getElementById('btn-jpy');
+      const statusPill = document.getElementById('currency-status-pill');
+
+      if (currency === 'CAD') {
+        btnCad.className = 'currency-btn active';
+        btnJpy.className = 'currency-btn';
+        statusPill.textContent = 'Showing: CAD ($ Canadian Dollars)';
+      } else {
+        btnCad.className = 'currency-btn';
+        btnJpy.className = 'currency-btn active jpy-active';
+        statusPill.textContent = 'Showing: JPY (¥ Japanese Yen @ 112.19)';
+      }
+
+      document.querySelectorAll('[data-cad]').forEach((el) => {
+        const cadVal = el.getAttribute('data-cad');
+        const currentText = el.textContent.trim();
+        const hasApprox = currentText.startsWith('~');
+        el.textContent = (hasApprox ? '~' : '') + formatMoneyFromCad(cadVal, currency);
+      });
+    }
+
+    /* ========================================================================
+       2. Complete 10-Day Itinerary Data (Guides + Transit/Walk/Eat Flow)
+       ======================================================================== */
+    const DAYS_DATA = [
+      {
+        day: 1,
+        date: 'Sat, Feb 13, 2027',
+        city: 'Tokyo',
+        badgeClass: 'tag-sumi',
+        title: 'Arrive in Tokyo & Easy Neighborhood Reset',
+        summary: 'Land in Tokyo, set up IC cards & eSIMs, check into Ueno-Okachimachi, and enjoy a relaxed first dinner.',
+        morning: 'Fly in from Vancouver (departing Feb 12 across the International Date Line) and clear arrival formalities at Narita or Haneda.',
+        afternoon: 'Activate eSIM data, load Suica/PASMO onto Apple Wallet (or grab a Welcome Suica), ride to Ueno/Okachimachi, and check into Sotetsu Fresa Inn Ueno-Okachimachi.',
+        evening: 'Take an unhurried walk through Ameyoko for a comforting warm meal and pick up breakfast staples at a nearby 7-Eleven, FamilyMart, or Lawson.',
+        guideNarrative: 'Treat Saturday as a gentle decompression day. Cold February air feels crisp after a long flight, so keep walking distances short and prioritize warm broth and early rest.',
+        guideReminders: 'Confirm your hotel room configuration and note where your two large India suitcases will sit so you stay organized.',
+        flowSteps: [
+          'Land at Narita (NRT) or Haneda (HND) → take Keisei Skyliner (41 min to Ueno) or Monorail/Keikyu line.',
+          'Walk 2–5 min to Sotetsu Fresa Inn Ueno-Okachimachi and check in.',
+          'Walk ~3–5 min to Ameyoko for dinner at Niku no Ohyama (Saturday sit-down option) or nearby ramen/udon, then stop at a local konbini.'
+        ],
+        eatStops: 'Dinner: Niku no Ohyama (Ameyoko) or nearby ramen/udon; Breakfast prep: 7-Eleven / FamilyMart / Lawson near Ueno.',
+        warning: '',
+        transitNote: 'Keep Day 1 unhurried so jet lag does not cut into Sunday morning.'
+      },
+      {
+        day: 2,
+        date: 'Sun, Feb 14, 2027',
+        city: 'Tokyo',
+        badgeClass: 'tag-sumi',
+        title: 'Old Tokyo: Senso-ji, Sumida River & Ueno Park',
+        summary: 'Traditional temple approach in Asakusa, river views, and a calm winter afternoon around Ueno Park.',
+        morning: 'Start with a konbini coffee and snack, then head to Asakusa around 9:00 AM to walk Kaminarimon, Nakamise-dori, and Senso-ji Temple.',
+        afternoon: 'Enjoy tendon or soba for lunch, walk along the Sumida River toward Tokyo Skytree views, and spend a slow afternoon in Ueno Park or Tokyo National Museum.',
+        evening: 'Have an easy dinner near Ueno Station and turn in early.',
+        guideNarrative: 'Sunday morning in Asakusa gives you classic old-Tokyo atmosphere while crowds are still manageable. Pace yourself between outdoor walks and indoor museum galleries.',
+        guideReminders: 'Carry some yen cash for omikuji fortune slips, small temple offerings, and casual street snacks.',
+        flowSteps: [
+          'Konbini breakfast near Ueno hotel → short metro/JR hop to Asakusa.',
+          'Walk Kaminarimon → Nakamise-dori → Senso-ji Temple → Sumida River path.',
+          'Head to Ueno Park / Tokyo National Museum, then dine near Ueno-Okachimachi.'
+        ],
+        eatStops: 'Lunch: Tendon or soba in Asakusa; Afternoon sweet: Mihashi in Ueno (cream anmitsu); Dinner: Casual spot near Ueno.',
+        warning: '',
+        transitNote: 'Tokyo Metro Ginza Line connects Ueno and Asakusa in ~5 minutes.'
+      },
+      {
+        day: 3,
+        date: 'Mon, Feb 15, 2027',
+        city: 'Tokyo',
+        badgeClass: 'tag-sumi',
+        title: 'Meiji Jingu, Harajuku & Shibuya Sky Sunset',
+        summary: 'Cedar forest shrine walk, Omotesando/Cat Street strolling, Shibuya Crossing, and sunset views.',
+        morning: 'Grab a quick konbini breakfast and walk under the tall cedar trees of Meiji Jingu Shrine around 9:30 AM.',
+        afternoon: 'Stroll Omotesando and quieter Cat Street in Harajuku, then walk down toward Shibuya Crossing and the Hachiko statue.',
+        evening: 'Head up to Shibuya Sky for sunset (booked 14 days ahead on Feb 1), then ride back to Ueno-Okachimachi.',
+        guideNarrative: 'February sunsets arrive earlier than in summer, making late afternoon ideal for Shibuya Crossing before heading onto the observation deck for twilight city lights.',
+        guideReminders: 'Remember that Niku no Ohyama’s sit-down restaurant is typically closed on Mondays—pick casual ramen, curry, or depachika eats today.',
+        flowSteps: [
+          'Konbini breakfast → JR Yamanote Line to Harajuku → walk into Meiji Jingu Shrine.',
+          'Walk Omotesando / Cat Street → continue on foot to Shibuya Crossing & Hachiko.',
+          'Sunset at Shibuya Sky → JR Yamanote Line straight back to Okachimachi/Ueno.'
+        ],
+        eatStops: 'Lunch & Dinner: Casual ramen, curry, gyoza, or depachika deli items in Harajuku/Shibuya.',
+        warning: 'Niku no Ohyama’s sit-down restaurant is typically closed on Mondays—plan sit-down visits there on Saturday or Sunday.',
+        transitNote: 'JR Yamanote Line links Okachimachi, Harajuku, and Shibuya without transfers.'
+      },
+      {
+        day: 4,
+        date: 'Tue, Feb 16, 2027',
+        city: 'Tokyo',
+        badgeClass: 'tag-sumi',
+        title: 'Tsukiji Market, Ginza Plum Blossoms & Luggage Drop',
+        summary: 'Late-morning Tsukiji bites, Ginza & Imperial Palace East Gardens, and shipping big bags to Kyoto.',
+        morning: 'Take a light konbini coffee or save room for grazing through Tsukiji Outer Market around 9:30 AM.',
+        afternoon: 'Walk north into Ginza and around the Imperial Palace East Gardens to spot early February plum blossoms (ume).',
+        evening: 'Return to Ueno by late afternoon, hand your two large Kolkata suitcases to the hotel front desk by 5:00 PM for Yamato Takkyubin delivery to Kyoto, and pack a small overnight bag.',
+        guideNarrative: 'Today is all about smooth transition logistics. Shipping heavy bags ahead of Hakone turns tomorrow’s mountain rail journey into a breeze.',
+        guideReminders: 'Keep passports, visas, medications, chargers, and permitted carry-on electronics with you—never inside shipped luggage.',
+        flowSteps: [
+          'Subway to Tsukiji → walk Tsukiji Outer Market → walk into Ginza & Imperial Palace East Gardens.',
+          'Return to Sotetsu Fresa Inn Ueno-Okachimachi before 5:00 PM.',
+          'Hand large India suitcases to front desk for Yamato shipping to Via Inn Prime Kyotoeki Hachijoguchi (arriving Thu, Feb 18).'
+        ],
+        eatStops: 'Brunch: Tamagoyaki, seafood skewers & tea at Tsukiji Outer Market; Dinner: Casual dining near Ginza or Ueno.',
+        warning: 'Luggage Cutoff: Hand bags to Tokyo hotel reception by ~5:00 PM on Tue, Feb 16 for Kyoto delivery.',
+        transitNote: 'Tokyo Metro Hibiya Line goes from Naka-okachimachi toward Tsukiji.'
+      },
+      {
+        day: 5,
+        date: 'Wed, Feb 17, 2027',
+        city: 'Hakone',
+        badgeClass: 'tag-cedar',
+        title: 'Hakone Mountain Loop, Mt. Fuji Views & Onsen Soak',
+        summary: 'Odakyu Romancecar to Hakone-Yumoto, ropeway over Owakudani, Lake Ashi, and hot springs.',
+        morning: 'Konbini breakfast and check out of Tokyo; ride the Odakyu Romancecar from Shinjuku to Hakone-Yumoto (~85 min) and drop your overnight bag at Hakone Pax Yoshino.',
+        afternoon: 'Use your 2-Day Hakone Freepass on the mountain train, cable car, and ropeway over Owakudani (clear winter air boosts Mt. Fuji views), plus Lake Ashi and Hakone Shrine.',
+        evening: 'Return to Hakone-Yumoto for a long, relaxing soak in your hotel’s onsen baths.',
+        guideNarrative: 'A Wednesday stay avoids weekend hot-spring price spikes. Weather in the mountains can shift quickly, so carry a warm windproof layer on the ropeway and lake boat.',
+        guideReminders: 'Grab snacks or breakfast items at the 7-Eleven by Hakone-Yumoto Station before heading up to the hotel.',
+        flowSteps: [
+          'Train to Shinjuku → Odakyu Romancecar to Hakone-Yumoto → drop overnight bag at Hakone Pax Yoshino (5-min shuttle or walk).',
+          'Hakone Freepass loop: mountain train/cable car/ropeway to Owakudani → Lake Ashi & Hakone Shrine.',
+          'Return to Hakone-Yumoto for onsen soaking and dinner.'
+        ],
+        eatStops: 'Lunch: OWAKUDANI KITCHEN or lakeside café near Moto-Hakone; Dinner: Yubadon Naokichi or local Yumoto eatery.',
+        warning: 'Hatsuhana Soba main store is typically closed on Wednesdays—do not build Wednesday lunch around it.',
+        transitNote: '2-Day Hakone Freepass covers the mountain transit loop and Hakone-Yumoto → Odawara tomorrow.'
+      },
+      {
+        day: 6,
+        date: 'Thu, Feb 18, 2027',
+        city: 'Kyoto',
+        badgeClass: 'tag-torii',
+        title: 'Bullet Train to Kyoto & Higashiyama / Gion at Dusk',
+        summary: 'Tokaido Shinkansen to Kyoto, suitcase pickup at Hachijoguchi, and evening lanes in Gion.',
+        morning: 'Grab breakfast in Hakone-Yumoto, check out, take the 15-minute local train to Odawara, and ride the Tokaido Shinkansen to Kyoto (~2 hrs 10 min).',
+        afternoon: 'Walk 2 minutes from Kyoto Station Hachijo Exit to Via Inn Prime Kyotoeki Hachijoguchi, check in, claim your forwarded India suitcases, and rest.',
+        evening: 'Stroll Ninenzaka and Sannenzaka in Higashiyama and continue into Gion’s Hanamikoji Street and Shirakawa Canal at dusk.',
+        guideNarrative: 'Arriving in Kyoto on Thursday afternoon lets your large bags settle before you head out for an atmospheric evening walk through preserved wooden districts.',
+        guideReminders: 'Observe local etiquette on narrow Gion lanes and keep your itinerary pace relaxed after the bullet train ride.',
+        flowSteps: [
+          'Hakone-Yumoto → Odawara local train (15 min) → Tokaido Shinkansen to Kyoto.',
+          'Check into Via Inn Prime Kyotoeki Hachijoguchi (2-min walk) & collect forwarded India suitcases.',
+          'Evening transit/walk to Higashiyama (Ninenzaka/Sannenzaka) and Gion.'
+        ],
+        eatStops: 'Lunch: Ekiben bento on Shinkansen or Kyoto Station; Dinner: Casual meal or small plates near Gion or Kyoto Station.',
+        warning: '',
+        transitNote: 'Hachijoguchi (south side of Kyoto Station) offers flat sidewalks and fast hotel access.'
+      },
+      {
+        day: 7,
+        date: 'Fri, Feb 19, 2027',
+        city: 'Kyoto',
+        badgeClass: 'tag-torii',
+        title: 'Kinkaku-ji (Golden Pavilion) & Arashiyama Bamboo',
+        summary: 'Morning light at Kinkaku-ji followed by Arashiyama’s bamboo path, temples, and river.',
+        morning: 'Pick up breakfast at the 1st-floor 7-Eleven inside your hotel and head north early to Kinkaku-ji (¥500 cash).',
+        afternoon: 'Head west to Arashiyama to walk the Bamboo Grove, visit Tenryu-ji, and cross Togetsukyo Bridge for warm yudofu or soba.',
+        evening: 'Return toward Kyoto Station/Porta by late afternoon for an unhurried dinner.',
+        guideNarrative: 'Grouping northwest Kinkaku-ji and west Arashiyama on one day avoids zig-zagging across the city. Take time by the river rather than rushing every side alley.',
+        guideReminders: 'Bring cash for Kinkaku-ji and Tenryu-ji entry gates.',
+        flowSteps: [
+          '1st-floor 7-Eleven breakfast → head north to Kinkaku-ji (Golden Pavilion).',
+          'Move west to Arashiyama → Bamboo Grove, Tenryu-ji & Togetsukyo Bridge.',
+          'Return to Kyoto Station / Kyoto Porta area for dinner.'
+        ],
+        eatStops: 'Lunch: Soba or yudofu near Arashiyama; Dinner: Teishoku set meal, tonkatsu, or ramen around Kyoto Porta / Kyoto Station.',
+        warning: '',
+        transitNote: 'JR Sagano Line gets you back toward Kyoto Station cleanly in the late afternoon.'
+      },
+      {
+        day: 8,
+        date: 'Sat, Feb 20, 2027',
+        city: 'Kyoto',
+        badgeClass: 'tag-torii',
+        title: 'Fushimi Inari Torii Gates, Nishiki Market & Pontocho',
+        summary: 'Vermilion gates in the morning, Nishiki Market tasting lunch, and Pontocho Alley at night.',
+        morning: 'Grab breakfast from the hotel’s 1st-floor 7-Eleven and ride a short hop to Fushimi Inari Taisha; walk up to Yotsutsuji at your own pace.',
+        afternoon: 'Head north to Nishiki Market and Teramachi/Shinkyogoku for snack grazing and an easy café break.',
+        evening: 'Walk along Pontocho Alley beside the Kamo River for dinner.',
+        guideNarrative: 'You do not need to summit the entire Mount Inari trail to enjoy the iconic torii tunnels—turning back around Yotsutsuji saves energy for Nishiki Market and evening walks.',
+        guideReminders: 'Keep Nishiki Market grazing moderate so you stay comfortably within your daily food budget.',
+        flowSteps: [
+          '1st-floor 7-Eleven breakfast → short train hop to Fushimi Inari Taisha (walk up to Yotsutsuji).',
+          'Ride north to Nishiki Market & Teramachi/Shinkyogoku arcades.',
+          'Evening walk along Pontocho Alley by the Kamo River for dinner.'
+        ],
+        eatStops: 'Lunch: Graze dashimaki tamago, soy milk donuts & snacks at Nishiki Market; Dinner: Casual dining in Pontocho / downtown Kyoto.',
+        warning: '',
+        transitNote: 'Fushimi Inari is just a few minutes from Kyoto Station on the JR Nara Line.'
+      },
+      {
+        day: 9,
+        date: 'Sun, Feb 21, 2027',
+        city: 'Nara',
+        badgeClass: 'tag-gold',
+        title: 'Move to Osaka & Easy Day Trip to Nara Deer Park',
+        summary: 'Morning transfer to Osaka-Namba, Kintetsu train to Nara Park, Todai-ji Buddha, and Namba evening.',
+        morning: 'Breakfast at the hotel’s 1st-floor 7-Eleven, check out of Kyoto, ride the JR Special Rapid to Osaka, and drop bags at Sotetsu Fresa Inn Osaka-Namba.',
+        afternoon: 'Take the Kintetsu train from Osaka-Namba to Kintetsu-Nara (~38 min), walk Nara Park to feed deer (¥200 crackers), visit Todai-ji (¥800), and explore Naramachi.',
+        evening: 'Return to Namba for dinner and a relaxed final night in Japan.',
+        guideNarrative: 'Dropping your bags in Namba first means you finish the day already settled at your final hotel—no extra train transfer needed when you return from Nara.',
+        guideReminders: 'Hold deer crackers out of sight until ready to feed so deer do not nibble at your coat or bag.',
+        flowSteps: [
+          '1st-floor 7-Eleven breakfast & Kyoto checkout → JR Special Rapid to Osaka → drop bags at Sotetsu Fresa Inn Osaka-Namba.',
+          'Kintetsu Rapid Express from Osaka-Namba to Kintetsu-Nara (~38 min) → Nara Park, Todai-ji & Naramachi.',
+          'Kintetsu train back to Osaka-Namba for dinner.'
+        ],
+        eatStops: 'Lunch: Wakasa Curry Honpo or Kameya in Nara/Naramachi; Dinner: Dotonbori Imai or casual okonomiyaki/takoyaki in Namba.',
+        warning: '',
+        transitNote: 'Kintetsu-Nara Station puts you right beside Nara Park’s western edge.'
+      },
+      {
+        day: 10,
+        date: 'Mon, Feb 22, 2027',
+        city: 'Osaka',
+        badgeClass: 'tag-torii',
+        title: 'Osaka Castle Plum Grove, Dotonbori & Flight to Kolkata',
+        summary: 'Castle park walk, Dotonbori farewell bites, and Nankai Rapi:t express to Kansai Airport (KIX).',
+        morning: 'Breakfast at the 1st-floor FamilyMart, check out (store bags with hotel or Namba lockers), and take a calm morning walk around Osaka Castle Park.',
+        afternoon: 'Head to Dotonbori and Shinsaibashi for takoyaki, okonomiyaki, and last-minute duty-free/souvenir items for Kolkata.',
+        evening: 'Collect luggage, walk 2 minutes to Nankai Namba Station, and board the 38-minute Nankai Rapi:t to Kansai Airport (KIX) for your flight to Kolkata (CCU).',
+        guideNarrative: 'Leave generous buffer time before your KIX departure so airport security, tax/bag checks, and boarding feel calm rather than rushed.',
+        guideReminders: 'Double-check that all packed bags comply with your Osaka → Kolkata airline baggage rules.',
+        flowSteps: [
+          '1st-floor FamilyMart breakfast & check out (store bags) → walk Osaka Castle Park.',
+          'Head to Dotonbori & Shinsaibashi for farewell street food and shopping.',
+          'Pick up bags → Nankai Rapi:t from Namba to Kansai Airport (KIX, 38 min) → flight to Kolkata (CCU).'
+        ],
+        eatStops: 'Brunch / Early Lunch: Takoyaki Doraku Wanaka or Takoya Dotonbori Kukuru; snacks/drinks en route to KIX.',
+        warning: '',
+        transitNote: 'Nankai Rapi:t departs Namba directly for Kansai Airport Terminal 1 in 38 minutes.'
+      }
+    ];
+
+    let selectedCity = 'All';
+    let itineraryMode = 'guide';
+    let openDaySet = new Set([1, 5, 6, 10]);
+
+    function selectCityFilter(city) {
+      selectedCity = city;
+      document.querySelectorAll('[data-city]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-city') === city);
+      });
+      renderItinerarySection();
+    }
+
+    function setItineraryMode(mode) {
+      itineraryMode = mode;
+      document.getElementById('mode-guide-btn').classList.toggle('active', mode === 'guide');
+      document.getElementById('mode-flow-btn').classList.toggle('active', mode === 'flow');
+      renderItinerarySection();
+    }
+
+    function toggleSingleDay(dayNum) {
+      if (openDaySet.has(dayNum)) {
+        openDaySet.delete(dayNum);
+      } else {
+        openDaySet.add(dayNum);
+      }
+      renderItinerarySection();
+    }
+
+    function setAllDaysExpanded(expandAll) {
+      if (expandAll) {
+        DAYS_DATA.forEach((d) => openDaySet.add(d.day));
+      } else {
+        openDaySet.clear();
+      }
+      renderItinerarySection();
+    }
+
+    function renderItinerarySection() {
+      const container = document.getElementById('itinerary-container');
+      const filteredDays = selectedCity === 'All'
+        ? DAYS_DATA
+        : DAYS_DATA.filter((d) => d.city === selectedCity);
+
+      container.innerHTML = filteredDays.map((d) => {
+        const isOpen = openDaySet.has(d.day);
+        const warningHtml = d.warning
+          ? `<div class="warning-banner"><strong>Schedule Warning:</strong> ${d.warning}</div>`
+          : '';
+
+        const innerContent = itineraryMode === 'guide'
+          ? `
+            <p class="day-summary">${d.summary}</p>
+            <div class="period-grid">
+              <div class="period-box">
+                <span class="period-label am">Morning</span>
+                <div>${d.morning}</div>
+              </div>
+              <div class="period-box">
+                <span class="period-label pm">Afternoon</span>
+                <div>${d.afternoon}</div>
+              </div>
+              <div class="period-box">
+                <span class="period-label ev">Evening</span>
+                <div>${d.evening}</div>
+              </div>
+            </div>
+            <div class="guide-narrative-box">
+              <span class="guide-narrative-title">Tour Guide Note &amp; February Pacing</span>
+              <div>${d.guideNarrative}</div>
+              <div style="margin-top: 6px; color: var(--ink-muted);"><strong>Reminder:</strong> ${d.guideReminders}</div>
+            </div>
+            ${warningHtml}
+          `
+          : `
+            <p class="day-summary">Step-by-step transit, walking, and eating flow for ${d.date}.</p>
+            <div class="flow-grid">
+              <div class="flow-box">
+                <strong style="color: var(--ink-sumi);">Transit &amp; Walking Sequence</strong>
+                <ol class="flow-steps">
+                  ${d.flowSteps.map((step) => `<li>${step}</li>`).join('')}
+                </ol>
+              </div>
+              <div class="flow-box">
+                <strong style="color: var(--accent-torii);">Planned Eat Stops</strong>
+                <p style="margin: 6px 0 0; color: var(--ink-body);">${d.eatStops}</p>
+              </div>
+            </div>
+            ${warningHtml}
+          `;
+
+        return `
+          <article class="day-card">
+            <button type="button" class="day-trigger" onclick="toggleSingleDay(${d.day})" aria-expanded="${isOpen}">
+              <div class="day-trigger-left">
+                <span class="day-badge ${d.badgeClass}">Day ${d.day}</span>
+                <span class="day-date">${d.date}</span>
+                <span class="day-city-pill">${d.city}</span>
+                <h3 class="day-title">${d.title}</h3>
+              </div>
+              <span class="chevron-box ${isOpen ? 'open' : ''}" aria-hidden="true">▾</span>
+            </button>
+            ${isOpen ? `
+              <div class="day-body">
+                ${innerContent}
+                <div class="day-footer-meta">
+                  <span><strong>Transit &amp; Logistical Tip:</strong> ${d.transitNote}</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.city + ' Japan sightseeing')}" target="_blank" rel="noopener noreferrer">Open ${d.city} on Google Maps ↗</a>
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       3. Local Restaurant Directory by City
+       ======================================================================== */
+    const RESTAURANTS_BY_CITY = [
+      {
+        city: 'Tokyo',
+        places: [
+          { name: 'Niku no Ohyama (Ameyoko)', type: 'Casual Cutlet & Counter Dining', budget: 'Budget-Friendly · Cash/Card', note: 'Famous for menchi katsu and hearty plates near Ueno. Sit-down side is typically closed on Mondays.' },
+          { name: 'Ramen Kamo to Negi (Ueno)', type: 'Duck Broth Ramen', budget: '~¥1,080/bowl · Ticket Machine (Cash)', note: 'Convenient near Ueno/Okachimachi for a warm winter bowl.' },
+          { name: 'Mihashi (Ueno)', type: 'Traditional Japanese Sweets', budget: '~¥760 · Casual Dessert Stop', note: 'Great afternoon cream anmitsu stop near Ueno Park.' },
+          { name: 'Tsukiji Outer Market Stalls', type: 'Tamagoyaki, Skewers & Tea', budget: 'Pay-Per-Bite · Watch Item Prices', note: 'Ideal for a late-morning grazing brunch on Tue, Feb 16.' }
+        ]
+      },
+      {
+        city: 'Hakone',
+        places: [
+          { name: 'Yubadon Naokichi', type: 'Yuba (Tofu Skin) Rice Bowls', budget: 'Moderate Casual · Check Hours', note: 'Great Hakone-Yumoto dinner option on Wednesday evening.' },
+          { name: 'OWAKUDANI KITCHEN', type: 'Mountain Curry & Hot Plates', budget: '~¥1,650–¥2,100 · Ropeway Stop', note: 'Handy mid-loop lunch stop above the steaming volcanic vents.' },
+          { name: 'Hatsuhana Soba (Main Store)', type: 'Handmade Soba & Tempura', budget: 'Moderate Casual · Daytime Hours', note: 'Classic Hakone-Yumoto soba spot—note that it is typically closed on Wednesdays.' }
+        ]
+      },
+      {
+        city: 'Kyoto',
+        places: [
+          { name: 'Kyoto Porta Eateries', type: 'Teishoku Set Meals, Noodles & Cafés', budget: 'Budget-Friendly · Station Adjacent', note: 'Convenient around Kyoto Station for easy breakfasts, lunches, or dinners.' },
+          { name: 'Nishiki Market Stalls', type: 'Market Grazing & Snacks', budget: 'Pay-Per-Item · Cash Helpful', note: 'Try dashimaki tamago, soy milk donuts, and matcha treats at lunch.' },
+          { name: 'Arashiyama Soba & Yudofu Spots', type: 'Warm Noodles & Tofu Hot Pot', budget: 'Casual to Moderate · River Area', note: 'Cozy winter midday meal near Togetsukyo Bridge and Tenryu-ji.' }
+        ]
+      },
+      {
+        city: 'Nara',
+        places: [
+          { name: 'Wakasa Curry Honpo', type: 'Japanese Curry', budget: 'Budget-Friendly · Downtown Nara', note: 'Easy, filling lunch stop between Downtown Nara and Naramachi.' },
+          { name: 'Kameya', type: 'Okonomiyaki', budget: 'Casual · Naramachi Edge', note: 'Laid-back savory pancake spot with English menu near Naramachi.' },
+          { name: 'Yoshinohonkuzu Tengyokudo', type: 'Kuzu Sweets & Tea', budget: 'Casual Tea/Sweet Stop', note: 'Traditional arrowroot confection and warm tea break.' }
+        ]
+      },
+      {
+        city: 'Osaka',
+        places: [
+          { name: 'Takoyaki Doraku Wanaka', type: 'Takoyaki (Octopus Balls)', budget: 'Under ~¥1,000 · Namba/Sennichimae', note: 'Crisp-outside, hot-inside Osaka classic for a quick snack or lunch.' },
+          { name: 'Takoya Dotonbori Kukuru', type: 'Dotonbori Takoyaki', budget: 'Under ~¥1,000 · Dotonbori', note: 'Popular Dotonbori stop for hot takoyaki during your farewell walk.' },
+          { name: 'Dotonbori Imai (Main Store)', type: 'Udon Noodles (incl. Kitsune Udon)', budget: 'Casual Sit-Down · Dotonbori', note: 'Calm, comforting noodle break from fried or griddled street foods.' }
+        ]
+      }
+    ];
+
+    function renderRestaurants() {
+      const container = document.getElementById('restaurants-container');
+      container.innerHTML = RESTAURANTS_BY_CITY.map((group) => `
+        <div class="city-dining-group">
+          <h3 class="city-dining-title">${group.city}</h3>
+          <div class="resto-grid">
+            ${group.places.map((p) => {
+              const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name + ' ' + group.city + ' Japan');
+              return `
+                <article class="resto-card">
+                  <div>
+                    <h4 class="resto-name">${p.name}</h4>
+                    <p class="resto-meta">${p.type} · <strong>${p.budget}</strong></p>
+                    <p class="resto-note">${p.note}</p>
+                  </div>
+                  <div>
+                    <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Google Maps ↗</a>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ========================================================================
+       4. Expanded 18-Item, 5-Category Checklist with localStorage Persistence
+       ======================================================================== */
+    const TODO_ITEMS = [
+      // Bookings & Tickets (4)
+      { id: 'todo-flights', cat: 'Bookings & Tickets', timing: 'Now (3–6 Months Out)', text: 'Book flights: Vancouver (YVR) → Tokyo (arriving Sat, Feb 13, 2027) and Osaka (KIX) → Kolkata (CCU) on Mon, Feb 22, 2027.' },
+      { id: 'todo-hotels', cat: 'Bookings & Tickets', timing: 'Now (3–6 Months Out)', text: 'Reserve refundable Room-Only Twin/Double rooms at all 4 hotels (~$1,430 CAD total for 2 adults across 9 nights).' },
+      { id: 'todo-romancecar', cat: 'Bookings & Tickets', timing: 'Sun, Jan 17, 2027 (10:00 AM JST)', text: 'Book Odakyu Romancecar seats (Shinjuku → Hakone-Yumoto for Feb 17) and 2-Day Hakone Freepass.' },
+      { id: 'todo-shinkansen-sky', cat: 'Bookings & Tickets', timing: 'Jan / Mon, Feb 1, 2027', text: 'Book Tokaido Shinkansen seats (Odawara → Kyoto for Feb 18) via SmartEX and Shibuya Sky sunset tickets (14 days prior on Feb 1).' },
+
+      // India Visa & Flight Prep (3)
+      { id: 'todo-india-visa', cat: 'India Visa & Flight Prep', timing: 'At Least 6–8 Weeks Out', text: 'Confirm Indian e-Visa / OCI card status and ensure passport validity meets entry rules for Kolkata (CCU).' },
+      { id: 'todo-passport-match', cat: 'India Visa & Flight Prep', timing: 'Before Booking & Packing', text: 'Verify that ticket names match passports exactly and save digital + printed copies of flights, hotels, and India entry documents.' },
+      { id: 'todo-kix-bag-rules', cat: 'India Visa & Flight Prep', timing: 'Before Packing in Tokyo', text: 'Check checked & carry-on weight/size limits and layover details for your Kansai (KIX) → Kolkata (CCU) flight.' },
+
+      // Cash / eSIM / IC Cards (4)
+      { id: 'todo-yen-cash', cat: 'Cash / eSIM / IC Cards', timing: 'Upon Arrival in Japan', text: 'Withdraw Japanese yen cash for shrines/temples, deer crackers, smaller ramen/soba counters, and takkyubin/tax payments.' },
+      { id: 'todo-esim-setup', cat: 'Cash / eSIM / IC Cards', timing: '1–2 Days Before Departure', text: 'Purchase and install 2 × 10-day Japan data eSIMs so you have mobile data immediately upon landing on Feb 13.' },
+      { id: 'todo-ic-card', cat: 'Cash / eSIM / IC Cards', timing: 'Before or At Airport Arrival', text: 'Add digital Suica/PASMO cards to Apple Wallet (or get physical/Welcome Suica cards) for subways, JR local lines, and buses.' },
+      { id: 'todo-nankai-ticket', cat: 'Cash / eSIM / IC Cards', timing: 'By Sun, Feb 21–Mon, Feb 22', text: 'Arrange Nankai Rapi:t Airport Express tickets from Namba to Kansai Airport (KIX) for Mon, Feb 22.' },
+
+      // Winter / Onsen / Dining Prep (4)
+      { id: 'todo-winter-layers', cat: 'Winter / Onsen / Dining Prep', timing: 'Packing in Vancouver', text: 'Pack breathable cold-weather layers (thermal base, warm mid-layer, wind/water-resistant outer coat) for crisp February days and chilly nights.' },
+      { id: 'todo-footwear', cat: 'Winter / Onsen / Dining Prep', text: 'Pack broken-in, grippy walking shoes for 10,000–15,000 daily steps, temple stairs, and wet/chilly stone paths.' },
+      { id: 'todo-onsen-etiquette', cat: 'Winter / Onsen / Dining Prep', timing: 'Before Wed, Feb 17 (Hakone)', text: 'Review onsen bathing etiquette and any tattoo/cover-up policies before using public or shared hot spring baths.' },
+      { id: 'todo-resto-hours', cat: 'Winter / Onsen / Dining Prep', timing: 'Daily During Trip', text: 'Double-check weekday closures before heading out—especially Niku no Ohyama (Mondays) and Hatsuhana Soba (Wednesdays).' },
+
+      // Transit / Luggage / Bag Storage (3)
+      { id: 'todo-takkyubin-handoff', cat: 'Transit / Luggage / Bag Storage', timing: 'Tue, Feb 16, 2027 (By 5:00 PM)', text: 'Hand large Kolkata suitcases to Sotetsu Fresa Inn Ueno-Okachimachi front desk by 5:00 PM for Yamato shipping to Kyoto (arriving Feb 18).' },
+      { id: 'todo-overnight-pack', cat: 'Transit / Luggage / Bag Storage', timing: 'Tue, Feb 16 Evening', text: 'Pack a compact overnight bag for Hakone (Feb 17) while keeping passports, meds, and valuables with you.' },
+      { id: 'todo-bag-storage-kix', cat: 'Transit / Luggage / Bag Storage', timing: 'Sun, Feb 21 & Mon, Feb 22', text: 'Plan hotel bag drop or station coin lockers on Sun, Feb 21 (Osaka/Nara) and Mon, Feb 22 before taking Nankai Rapi:t to KIX.' }
+    ];
+
+    const TODO_STORAGE_KEY = 'japan_winter_2027_18_todos_v1';
+    let selectedTodoCategory = 'All';
+    let checkedTodos = {};
+
+    try {
+      checkedTodos = JSON.parse(localStorage.getItem(TODO_STORAGE_KEY) || '{}');
+    } catch (err) {
+      checkedTodos = {};
+    }
+
+    function selectTodoCategory(category) {
+      selectedTodoCategory = category;
+      document.querySelectorAll('[data-todo-cat]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-todo-cat') === category);
+      });
+      renderTodoChecklist();
+    }
+
+    function toggleTodoItem(id) {
+      checkedTodos[id] = !checkedTodos[id];
+      try {
+        localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(checkedTodos));
+      } catch (err) {}
+      renderTodoChecklist();
+    }
+
+    function resetTodoList() {
+      checkedTodos = {};
+      try {
+        localStorage.removeItem(TODO_STORAGE_KEY);
+      } catch (err) {}
+      renderTodoChecklist();
+    }
+
+    function renderTodoChecklist() {
+      const container = document.getElementById('checklist-list');
+      const totalCount = TODO_ITEMS.length;
+      const doneCount = TODO_ITEMS.filter((item) => !!checkedTodos[item.id]).length;
+      const pct = Math.round((doneCount / totalCount) * 100);
+
+      document.getElementById('checklist-counter').textContent = `${doneCount} / ${totalCount} Completed`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+
+      const visibleItems = selectedTodoCategory === 'All'
+        ? TODO_ITEMS
+        : TODO_ITEMS.filter((item) => item.cat === selectedTodoCategory);
+
+      container.innerHTML = visibleItems.map((item) => {
+        const isDone = !!checkedTodos[item.id];
+        return `
+          <label class="todo-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTodoItem('${item.id}')" />
+            <div>
+              <div>
+                <span class="todo-cat-tag">${item.cat}</span>
+                <span class="todo-timing">${item.timing}</span>
+              </div>
+              <p class="todo-text">${item.text}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // Initialize all sections
+    renderItinerarySection();
+    renderRestaurants();
+    renderTodoChecklist();
+  </script>
+</body>
+</html>
