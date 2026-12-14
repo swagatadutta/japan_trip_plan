@@ -713,7 +713,6 @@
         <a href="#restaurants">Restaurants</a>
       </nav>
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="copy-btn" id="copyPageLinkBtn" title="Copy page URL">🔗 Copy Link</button>
         <div class="currency-toggle" role="group" aria-label="Currency switcher">
           <button type="button" class="currency-btn active" data-curr="CAD">CAD ($)</button>
           <button type="button" class="currency-btn" data-curr="JPY">JPY (¥)</button>
@@ -1467,7 +1466,6 @@
               <div class="day-top">
                 <span class="day-badge">Day ${d.day} · ${d.date}</span>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <button type="button" class="copy-btn copy-day-btn" data-day="${d.day}" title="Copy this day's plan and next-day prep">📋 Copy Day</button>
                   <span class="city-tag">${d.city}</span>
                 </div>
               </div>
@@ -1647,44 +1645,12 @@
         fallbackCopy();
       }
     }
-
-    function formatDayForCopy(d) {
-      const lines = [
-        `Day ${d.day} (${d.date}) — ${d.city}: ${d.title}`,
-        d.summary,
-        "",
-        "Transit, Walk & Eat Flow:",
-        `• Transit: ${d.flow.transit}`,
-        `• Walk: ${d.flow.walk}`,
-        `• Eat Stops: ${d.flow.eat}`,
-        `• Logistics: ${d.flow.logistics}`,
-        "",
-        `${d.nextDayPrep.label}:`,
-        ...d.nextDayPrep.items.map((item) => `• ${item}`)
-      ];
-      return lines.join("\n");
-    }
-
-    document.getElementById("copyPageLinkBtn").addEventListener("click", (e) => {
-      copyTextToClipboard(window.location.href, e.currentTarget);
-    });
-
-    document.getElementById("copyTodoBtn").addEventListener("click", (e) => {
+document.getElementById("copyTodoBtn").addEventListener("click", (e) => {
       const items = TODOS.filter((t) => selectedTodoCat === "All" || t.cat === selectedTodoCat);
       const text = items
         .map((t) => `${checkedIds[t.id] ? "[x]" : "[ ]"} ${t.title} (${t.cat} · ${t.timing})`)
         .join("\n");
       copyTextToClipboard(text, e.currentTarget);
-    });
-
-    document.getElementById("daysContainer").addEventListener("click", (e) => {
-      const btn = e.target.closest(".copy-day-btn");
-      if (!btn) return;
-      const dayNum = parseInt(btn.dataset.day, 10);
-      const dayObj = DAYS.find((x) => x.day === dayNum);
-      if (dayObj) {
-        copyTextToClipboard(formatDayForCopy(dayObj), btn);
-      }
     });
 
     // Initial render
