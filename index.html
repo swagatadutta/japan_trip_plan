@@ -701,7 +701,8 @@
       font-size: 0.92rem;
       color: var(--ink-muted);
     }
-    .india-form {
+    /* Overall-spend entries (India trip spend, visa cost) */
+    .cost-form {
       margin-top: 16px;
       margin-bottom: 0;
       padding: 16px;
@@ -712,20 +713,20 @@
       box-shadow: 0 1px 3px rgba(27, 38, 59, 0.06);
     }
 
-    .india-form .booking-status {
+    .cost-form .booking-status {
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--indigo);
       margin-bottom: 12px;
     }
 
-    .india-form .booking-status strong { color: var(--accent); }
+    .cost-form .booking-status strong { color: var(--accent); }
 
-    .india-form .booking-form {
+    .cost-form .booking-form {
       align-items: center;
     }
 
-    .india-form .india-price-input {
+    .cost-form .cost-input {
       flex: 1 1 220px;
       max-width: 340px;
       min-height: 46px;
@@ -736,12 +737,12 @@
       font-size: 0.95rem;
     }
 
-    .india-form .india-price-input:focus {
+    .cost-form .cost-input:focus {
       outline: 2px solid var(--accent-soft);
       border-color: var(--accent);
     }
 
-    .india-form .booking-hint { margin-top: 10px; font-size: 0.85rem; }
+    .cost-form .booking-hint { margin-top: 10px; font-size: 0.85rem; }
 
     .spend-head {
       display: flex;
@@ -3144,6 +3145,10 @@
       return typeof spendData.indiaSpendCad === "number" ? spendData.indiaSpendCad : 0;
     }
 
+    function visaCad() {
+      return typeof spendData.visaCad === "number" ? spendData.visaCad : 0;
+    }
+
     function availableCad() {
       return GROUND_BUDGET_CAD - hotelCadUsed();
     }
@@ -3198,6 +3203,21 @@
       }
     }
 
+    // Entry box for an overall trip cost. A value of 0 or an empty box means "not entered".
+    function costBox(key, label, buttonText, placeholder, value, hint) {
+      return `
+          <div class="booking-box cost-form">
+            <div class="booking-status">${
+              value > 0 ? `${label} saved: <strong>${formatMoney(value)}</strong>` : `${label}: not entered yet.`
+            }</div>
+            <div class="booking-form">
+              <input type="number" class="cost-input" min="0" step="any" inputmode="decimal" placeholder="${placeholder}" aria-label="${placeholder}" />
+              <button type="button" class="copy-btn cost-save" data-cost="${key}">${buttonText}</button>
+            </div>
+            ${hint ? `<small class="booking-hint">${hint}</small>` : ""}
+          </div>`;
+    }
+
     function renderSpendBar() {
       const bar = document.getElementById("spendBar");
       if (!bar) return;
@@ -3239,8 +3259,8 @@
 
       const flights = flightsCad();
       const india = indiaCad();
-      const indiaSet = indiaCad() > 0; // 0 counts as not entered
-      const overall = spent + flights + india;
+      const visa = visaCad();
+      const overall = spent + flights + visa + india;
 
       const hotelNote = "Hotel costs come from the hotel cards (planning amounts until you enter a booking). Not counted in spending.";
 
@@ -3276,20 +3296,11 @@
           <div class="overall-rows">
             <div><span>Ground spending (day cards)</span><span>${formatMoney(spent)}</span></div>
             <div><span>Flights booked (on top of the ground budget)</span><span>${formatMoney(flights)}</span></div>
+            <div><span>Visa cost</span><span>${formatMoney(visa)}</span></div>
             <div><span>India trip spend</span><span>${formatMoney(india)}</span></div>
           </div>
-          <div class="booking-box india-form">
-            <div class="booking-status">${
-              indiaSet
-                ? `India trip spend saved: <strong>${formatMoney(india)}</strong>`
-                : "India trip spend: not entered yet."
-            }</div>
-            <div class="booking-form">
-              <input type="number" class="india-price-input" min="0" step="any" inputmode="decimal" placeholder="Total spent in India (CAD $)" aria-label="Total spent in India in CAD" />
-              <button type="button" class="copy-btn india-save">Save India spend</button>
-            </div>
-            <small class="booking-hint">Enter your total spending for the India leg. Clear the box and save to remove it.</small>
-          </div>
+          ${costBox("visaCad", "Visa cost", "Save visa cost", "Visa cost (CAD $)", visa, "")}
+          ${costBox("indiaSpendCad", "India trip spend", "Save India spend", "Total spent in India (CAD $)", india, "Enter your total spending for the India leg. Clear the box and save to remove it.")}
         </div>
         <div class="spend-foot hotel-note">
           <span>${hotelNote}</span>
@@ -3415,13 +3426,14 @@
           alert("This isn't a backup file from this trip page.");
           return;
         }
-        if (!confirm("Replace the spending, hotel and flight bookings, India spend and checklist ticks saved on this device with the ones in this file?")) return;
+        if (!confirm("Replace the spending, hotel and flight bookings, visa and India costs and checklist ticks saved on this device with the ones in this file?")) return;
 
         spendData = {
           expenses: sanitizeExpenses(data.spend.expenses),
           hotelPrices: data.spend.hotelPrices && typeof data.spend.hotelPrices === "object" ? data.spend.hotelPrices : {},
           flightPrices: data.spend.flightPrices && typeof data.spend.flightPrices === "object" ? data.spend.flightPrices : {},
-          indiaSpendCad: typeof data.spend.indiaSpendCad === "number" && isFinite(data.spend.indiaSpendCad) && data.spend.indiaSpendCad >= 0 ? data.spend.indiaSpendCad : undefined
+          indiaSpendCad: typeof data.spend.indiaSpendCad === "number" && isFinite(data.spend.indiaSpendCad) && data.spend.indiaSpendCad >= 0 ? data.spend.indiaSpendCad : undefined,
+          visaCad: typeof data.spend.visaCad === "number" && isFinite(data.spend.visaCad) && data.spend.visaCad >= 0 ? data.spend.visaCad : undefined
         };
         checkedIds = data.checklist && typeof data.checklist === "object" ? data.checklist : {};
         dailyPrepChecked = data.dailyPrep && typeof data.dailyPrep === "object" ? data.dailyPrep : {};
@@ -3875,19 +3887,20 @@
       renderSpendBar();
     });
 
-    // India trip spend entered in the expense tracker
+    // Overall trip costs entered in the expense tracker (India trip spend, visa cost)
     document.getElementById("spendBar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".india-save");
+      const btn = e.target.closest(".cost-save");
       if (!btn) return;
-      const input = btn.parentElement.querySelector(".india-price-input");
+      const key = btn.dataset.cost;
+      const input = btn.parentElement.querySelector(".cost-input");
       const raw = input.value.trim();
       const v = parseFloat(raw);
       if (raw !== "" && (isNaN(v) || v < 0)) {
         input.focus();
         return;
       }
-      if (raw === "") delete spendData.indiaSpendCad;
-      else spendData.indiaSpendCad = v;
+      if (raw === "") delete spendData[key];
+      else spendData[key] = v;
       saveSpend();
       renderSpendBar();
     });
