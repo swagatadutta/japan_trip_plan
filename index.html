@@ -3078,7 +3078,7 @@
     const SPEND_KEY = "japan_winter_2027_spend_v1";
     const GROUND_BUDGET_CAD = 3000;      // total ground budget
     const HOTEL_ALLOWANCE_CAD = 1270;    // planning allowance until you enter the booked price
-    const EXP_CATS = ["Food", "Transit", "Sights", "Other"]; // hotels are not tracked here
+    const EXP_CATS = ["Food", "Transit", "Cab", "Sights", "Other"]; // hotels are not tracked here
 
     // hotelPrices: booked price per hotel name (CAD). flightPrices: booked price per flight key (CAD).
     // indiaSpendCad: total spent on the India leg (CAD), entered by hand.
@@ -3234,7 +3234,7 @@
         list.forEach((e) => (byCat[e.cat] = (byCat[e.cat] || 0) + e.cad))
       );
       // Donut: one slice per category, sized by its share of total spending
-      const SLICE_COLORS = { Food: "#1B263B", Transit: "#C84B31", Sights: "#2D6A4F", Other: "#E69B3D" };
+      const SLICE_COLORS = { Food: "#1B263B", Transit: "#C84B31", Cab: "#7A5C99", Sights: "#2D6A4F", Other: "#E69B3D" };
       let acc = 0;
       const stops = [];
       EXP_CATS.forEach((c) => {
