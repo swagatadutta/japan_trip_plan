@@ -209,6 +209,33 @@
       color: var(--accent);
     }
 
+    /* Places and days under "Day by Day" */
+    .side-sub {
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 6px 14px;
+      padding-left: 12px;
+      border-left: 2px solid var(--accent-soft);
+    }
+
+    .side-place {
+      margin: 8px 0 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .side-sub a {
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .day-card { scroll-margin-top: 80px; }
+
     /* ---------- Hero ---------- */
     .hero {
       max-width: 1160px;
@@ -1443,9 +1470,25 @@
       <a href="#top">Trip Overview</a>
       <a href="#checklist">Before You Go</a>
       <a href="#itinerary">Day by Day</a>
+      <div class="side-sub">
+        <span class="side-place">Osaka</span>
+        <a href="#day1">Day 1 · Feb 14</a>
+        <a href="#day2">Day 2 · Feb 15</a>
+        <span class="side-place">Kyoto &amp; Arashiyama</span>
+        <a href="#day3">Day 3 · Feb 16</a>
+        <a href="#day4">Day 4 · Feb 17</a>
+        <span class="side-place">Nara</span>
+        <a href="#day5">Day 5 · Feb 18</a>
+        <span class="side-place">Tokyo</span>
+        <a href="#day6">Day 6 · Feb 19</a>
+        <a href="#day7">Day 7 · Feb 20</a>
+        <a href="#day8">Day 8 · Feb 21</a>
+        <a href="#day9">Day 9 · Feb 22 (Fuji backup)</a>
+        <a href="#day10">Day 10 · Feb 23</a>
+      </div>
       <a href="#budget">Budget</a>
       <a href="#flights">Flights</a>
-      <a href="#hotels">Where You'll Stay</a>
+      <a href="#hotels">Hotels</a>
       <a href="#transit">Trains &amp; Luggage</a>
       <a href="#restaurants">Places to Eat</a>
     </nav>
@@ -3401,7 +3444,7 @@
           `;
 
           return `
-            <article class="day-card">
+            <article class="day-card" id="day${d.day}">
               <div class="day-top">
                 <span class="day-badge">Day ${d.day} · ${d.date}</span>
                 <span class="city-tag">${d.city}</span>
