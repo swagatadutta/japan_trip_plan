@@ -908,7 +908,18 @@
       border-bottom: 1px dashed var(--border);
     }
 
-    .exp-name { flex: 1; min-width: 120px; }
+    /* Expense row: name and amount on top, category and edit/delete below */
+    .exp-list li:not(.exp-editing) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 10px;
+      row-gap: 2px;
+      align-items: center;
+    }
+    .exp-name { grid-column: 1; grid-row: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .exp-list li:not(.exp-editing) > strong { grid-column: 2; grid-row: 1; justify-self: end; }
+    .exp-list li:not(.exp-editing) > .cat-tag { grid-column: 1; grid-row: 2; justify-self: start; }
+    .exp-actions { grid-column: 2; grid-row: 2; justify-self: end; display: flex; align-items: center; }
     .exp-list strong { white-space: nowrap; }
 
     .exp-del {
@@ -1042,8 +1053,12 @@
       color: var(--ink);
     }
 
-    .exp-label { flex: 1 1 180px; }
-    .exp-amt { width: 110px; }
+    /* Expense form: amount + category side by side, label full width, then currency + Add */
+    .exp-amt { flex: 1 1 120px; min-width: 0; }
+    .exp-form .exp-cat { flex: 1 1 140px; min-width: 0; }
+    .exp-label { flex: 1 1 100%; }
+    .exp-form .exp-cur { flex: 0 0 auto; }
+    .exp-form .copy-btn { flex: 1 1 110px; min-height: 44px; }
 
     .day-total {
       margin-top: 12px;
@@ -3294,8 +3309,10 @@
               <span class="exp-name">${escapeHtml(e.label)}</span>
               <span class="cat-tag">${e.cat}</span>
               <strong>${formatMoney(e.cad)}</strong>
-              <button type="button" class="exp-edit" data-day="${d.day}" data-id="${e.id}" aria-label="Edit ${escapeHtml(e.label)}">✎</button>
-              <button type="button" class="exp-del" data-day="${d.day}" data-id="${e.id}" aria-label="Remove ${escapeHtml(e.label)}">✕</button>
+              <span class="exp-actions">
+                <button type="button" class="exp-edit" data-day="${d.day}" data-id="${e.id}" aria-label="Edit ${escapeHtml(e.label)}">✎</button>
+                <button type="button" class="exp-del" data-day="${d.day}" data-id="${e.id}" aria-label="Remove ${escapeHtml(e.label)}">✕</button>
+              </span>
             </li>`
             )
             .join("")
