@@ -1178,6 +1178,67 @@
       color: var(--ink-muted);
     }
 
+    /* Flight details: PNR, times, layover */
+    .flight-details { margin-top: 12px; }
+
+    .flight-details-box > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--indigo);
+      list-style: none;
+    }
+
+    .flight-details-box > summary::-webkit-details-marker { display: none; }
+    .flight-details-box[open] > summary { margin-bottom: 12px; }
+
+    .fd-summary { font-size: 0.88rem; color: var(--ink-muted); margin: 0 0 10px; }
+
+    .fd-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+    .fd-layover {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .fd-layover[hidden] { display: none; }
+
+    .fd-field { display: block; }
+
+    .fd-field > span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .fd-field input, .fd-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      background: #FFFFFF;
+      color: var(--ink);
+      box-sizing: border-box;
+    }
+
+    .fd-actions { margin-top: 12px; }
+
+    @media (min-width: 560px) {
+      .fd-grid { grid-template-columns: 1fr 1fr; }
+      .fd-layover { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
     .hotel-note { margin-top: 10px; }
 
     .resto-filter {
@@ -1737,6 +1798,7 @@
           <h3>Vancouver (YVR) → Osaka (ITM)</h3>
           <p class="meta-line">Leave Sat, Feb 13, 2027 · Arrive Sun, Feb 14 at 7:55 PM</p>
           <div class="flight-booking" data-flight-box="f1"></div>
+          <div class="flight-details" data-flight-details="f1"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTAyLTEzagcIARIDWVZScgwIAxIIL20vMGRxeXdAAUABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgASgC&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1746,6 +1808,7 @@
           <h3>Tokyo → Bhubaneswar (BBI)</h3>
           <p class="meta-line">Leave Tue, Feb 23, 2027</p>
           <div class="flight-booking" data-flight-box="f2"></div>
+          <div class="flight-details" data-flight-details="f2"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTAyLTIzagwIAxIIL20vMDdkZmtyBwgBEgNCQklAAUABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgASgC&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1755,6 +1818,7 @@
           <h3>Bhubaneswar (BBI) → Bengaluru (BLR)</h3>
           <p class="meta-line">Leave Sat, Feb 6, 2027</p>
           <div class="flight-booking" data-flight-box="f3"></div>
+          <div class="flight-details" data-flight-details="f3"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDQkJJcgcIARIDQkxSQAFAAUgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=CA" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1764,6 +1828,7 @@
           <h3>Bengaluru (BLR) → Vancouver (YVR)</h3>
           <p class="meta-line">Leave Sun, Mar 7, 2027</p>
           <div class="flight-booking" data-flight-box="f4"></div>
+          <div class="flight-details" data-flight-details="f4"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAzLTA3agcIARIDQkxScgcIARIDWVZSQAFAAUgBcAGCAQsI____________AZgBAg&amp;tfu=EgYIABAAGAA&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -3129,6 +3194,69 @@
       return HOTELS.reduce((s, h) => s + hotelPriceFor(h), 0);
     }
 
+    // Flight details (PNR, departure/arrival, stops, layover). Stored on this device and included in backups.
+    const FLIGHT_DETAILS_KEY = "japan_winter_2027_flight_details_v1";
+    let flightDetails = {};
+    try {
+      flightDetails = JSON.parse(localStorage.getItem(FLIGHT_DETAILS_KEY) || "{}");
+    } catch (e) {
+      flightDetails = {};
+    }
+
+    function saveFlightDetails() {
+      try {
+        localStorage.setItem(FLIGHT_DETAILS_KEY, JSON.stringify(flightDetails));
+      } catch (e) {}
+    }
+
+    function fmtDateTime(s) {
+      if (!s) return "";
+      const d = new Date(s);
+      if (isNaN(d)) return "";
+      return d.toLocaleString("en-CA", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    }
+
+    function renderFlightDetails() {
+      document.querySelectorAll("[data-flight-details]").forEach((box) => {
+        const key = box.dataset.flightDetails;
+        const d = flightDetails[key] || {};
+        const isOne = d.stops === "1";
+        const existing = box.querySelector("details");
+        const wasOpen = existing ? existing.open : false;
+        const summary = [
+          d.pnr ? `PNR ${escapeHtml(d.pnr)}` : "",
+          d.dep ? `Departs ${fmtDateTime(d.dep)}` : "",
+          d.arr ? `Arrives ${fmtDateTime(d.arr)}` : "",
+          d.stops ? (isOne ? "1 stop" : "Nonstop") : ""
+        ].filter(Boolean).join(" · ");
+        box.innerHTML = `
+          <details class="flight-details-box">
+            <summary>✈️ Flight details (PNR, times, layover)</summary>
+            ${summary ? `<p class="fd-summary">${summary}</p>` : ""}
+            <div class="fd-grid">
+              <label class="fd-field"><span>Booking reference (PNR)</span><input type="text" class="fd-pnr" maxlength="12" value="${escapeHtml(d.pnr || "")}" /></label>
+              <label class="fd-field"><span>Stops</span>
+                <select class="fd-stops">
+                  <option value="nonstop" ${isOne ? "" : "selected"}>Nonstop</option>
+                  <option value="1" ${isOne ? "selected" : ""}>1 stop</option>
+                </select>
+              </label>
+              <label class="fd-field"><span>Departure airport &amp; terminal</span><input type="text" class="fd-dep-place" value="${escapeHtml(d.depPlace || "")}" /></label>
+              <label class="fd-field"><span>Departure time</span><input type="datetime-local" class="fd-dep-time" value="${escapeHtml(d.dep || "")}" /></label>
+              <label class="fd-field"><span>Arrival airport &amp; terminal</span><input type="text" class="fd-arr-place" value="${escapeHtml(d.arrPlace || "")}" /></label>
+              <label class="fd-field"><span>Arrival time</span><input type="datetime-local" class="fd-arr-time" value="${escapeHtml(d.arr || "")}" /></label>
+              <div class="fd-layover" ${isOne ? "" : "hidden"}>
+                <label class="fd-field"><span>Layover airport / city</span><input type="text" class="fd-lay-place" value="${escapeHtml(d.layPlace || "")}" /></label>
+                <label class="fd-field"><span>Layover arrival</span><input type="datetime-local" class="fd-lay-in" value="${escapeHtml(d.layIn || "")}" /></label>
+                <label class="fd-field"><span>Layover departure</span><input type="datetime-local" class="fd-lay-out" value="${escapeHtml(d.layOut || "")}" /></label>
+              </div>
+            </div>
+            <div class="fd-actions"><button type="button" class="copy-btn flight-detail-save">Save flight details</button></div>
+          </details>`;
+        if (wasOpen) box.querySelector("details").open = true;
+      });
+    }
+
     // Flight bookings (keys match data-flight-box on the flight cards). Only booked prices count.
     const FLIGHT_KEYS = ["f1", "f2", "f3", "f4"];
 
@@ -3381,7 +3509,8 @@
         exported: new Date().toISOString(),
         spend: spendData,
         checklist: checkedIds,
-        dailyPrep: dailyPrepChecked
+        dailyPrep: dailyPrepChecked,
+        flightDetails
       };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3437,11 +3566,14 @@
         };
         checkedIds = data.checklist && typeof data.checklist === "object" ? data.checklist : {};
         dailyPrepChecked = data.dailyPrep && typeof data.dailyPrep === "object" ? data.dailyPrep : {};
+        flightDetails = data.flightDetails && typeof data.flightDetails === "object" ? data.flightDetails : {};
         editingExpense = null;
 
         saveSpend();
         saveChecked();
         saveDailyPrep();
+        saveFlightDetails();
+        renderFlightDetails();
         renderTodos();
         renderDays();
         renderHotels();
@@ -3868,6 +4000,37 @@
       if (del) removeExpense(del.dataset.day, del.dataset.id);
     });
 
+    // Flight details: show the layover fields only for 1 stop
+    document.getElementById("flights").addEventListener("change", (e) => {
+      if (!e.target.classList.contains("fd-stops")) return;
+      e.target.closest(".flight-details-box").querySelector(".fd-layover").hidden = e.target.value !== "1";
+    });
+
+    // Flight details: save all fields in this card
+    document.getElementById("flights").addEventListener("click", (e) => {
+      const btn = e.target.closest(".flight-detail-save");
+      if (!btn) return;
+      const box = btn.closest("[data-flight-details]");
+      const get = (sel) => box.querySelector(sel).value.trim();
+      const stops = get(".fd-stops");
+      const entry = {
+        pnr: get(".fd-pnr").toUpperCase(),
+        stops,
+        depPlace: get(".fd-dep-place"),
+        dep: get(".fd-dep-time"),
+        arrPlace: get(".fd-arr-place"),
+        arr: get(".fd-arr-time")
+      };
+      if (stops === "1") {
+        entry.layPlace = get(".fd-lay-place");
+        entry.layIn = get(".fd-lay-in");
+        entry.layOut = get(".fd-lay-out");
+      }
+      flightDetails[box.dataset.flightDetails] = entry;
+      saveFlightDetails();
+      renderFlightDetails();
+    });
+
     // Flight booking prices entered on the flight cards
     document.getElementById("flights").addEventListener("click", (e) => {
       const btn = e.target.closest(".flight-save");
@@ -4000,6 +4163,7 @@
     renderDays();
     renderHotels();
     renderFlights();
+    renderFlightDetails();
     renderRestaurants();
     updateCurrencyUI();
   </script>
