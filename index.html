@@ -662,6 +662,87 @@
       box-shadow: var(--shadow);
     }
 
+    /* Expense tracker sits inside the Budget section */
+    #budget .spend-bar {
+      width: 100%;
+      max-width: none;
+      margin: 0 0 16px;
+    }
+
+    /* Budget estimate: collapsed reference section */
+    .budget-estimate {
+      margin-top: 8px;
+    }
+
+    .budget-estimate > summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      color: var(--indigo);
+      list-style: none;
+    }
+
+    .budget-estimate > summary::-webkit-details-marker { display: none; }
+
+    .budget-estimate[open] > summary { margin-bottom: 12px; }
+
+    .budget-estimate-note { color: var(--ink-muted); margin: 0 0 12px; }
+
+    /* Overall trip spending and India spend entry */
+    .overall-total { margin: 4px 0 8px; font-size: 1.5rem; font-weight: 700; color: var(--indigo); }
+    .overall-rows > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .india-form {
+      margin-top: 16px;
+      margin-bottom: 0;
+      padding: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 1px 3px rgba(27, 38, 59, 0.06);
+    }
+
+    .india-form .booking-status {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--indigo);
+      margin-bottom: 12px;
+    }
+
+    .india-form .booking-status strong { color: var(--accent); }
+
+    .india-form .booking-form {
+      align-items: center;
+    }
+
+    .india-form .india-price-input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-size: 0.95rem;
+    }
+
+    .india-form .india-price-input:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .india-form .booking-hint { margin-top: 10px; font-size: 0.85rem; }
+
     .spend-head {
       display: flex;
       justify-content: space-between;
@@ -1063,7 +1144,8 @@
       gap: 8px;
     }
 
-    .hotel-price-input {
+    .hotel-price-input,
+    .flight-price-input {
       flex: 1 1 160px;
       min-height: 44px;
       padding: 8px 10px;
@@ -1532,9 +1614,6 @@
     </div>
   </div>
 
-  <!-- Money tracker: spent vs ground budget left (hotels excluded from spending) -->
-  <div class="spend-bar" id="spendBar" aria-live="polite"></div>
-
   <main>
     <!-- Checklist -->
     <section id="checklist" style="margin-top: 12px;">
@@ -1581,14 +1660,19 @@
     <!-- Budget -->
     <section id="budget">
       <div class="section-head">
-        <h2>Budget estimate</h2>
-        <p>Exchange rate used: ¥112.4 for every $1 CAD (Dec 14, 2026). Flights are not included. The hotel amounts are the most you should pay, not booked prices.</p>
+        <h2>Expense tracker</h2>
+        <p>Add what you spend on each day card. Hotels are not counted here.</p>
       </div>
+      <!-- Expense tracker: spent vs ground budget left (hotels excluded from spending) -->
+      <div class="spend-bar" id="spendBar" aria-live="polite"></div>
+      <details class="budget-estimate">
+        <summary>Budget estimate (for reference)</summary>
+        <p class="budget-estimate-note">Exchange rate used: ¥112.4 for every $1 CAD (Dec 14, 2026). Flights are not included. The hotel amounts are the most you should pay, not booked prices.</p>
       <div class="budget-grid">
         <div class="card">
           <div class="budget-item">
-            <div class="budget-row"><span>Hotels (9 nights)</span><span data-cad="1270">~$1,270 CAD</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width: 42.4%;"></div></div>
+            <div class="budget-row"><span>Hotels (9 nights)</span><span data-est-hotels data-cad="1270">~$1,270 CAD</span></div>
+            <div class="bar-track"><div class="bar-fill" data-est-bar style="width: 42.4%;"></div></div>
           </div>
           <div class="budget-item">
             <div class="budget-row"><span>Food: convenience-store breakfasts &amp; local meals</span><span data-cad="650">~$650 CAD</span></div>
@@ -1610,7 +1694,7 @@
             <div class="budget-row"><span>Backup fund for price changes</span><span data-cad="180">~$180 CAD</span></div>
             <div class="bar-track"><div class="bar-fill accent" style="width: 6%;"></div></div>
           </div>
-          <p class="budget-note"><strong>Total: CAD $2,998 for two, including the backup fund.</strong> This only works if the three hotel bookings stay within the $1,270 limit. Before you treat the budget as final, check the exact dates, room sizes, taxes, cancellation terms and total at checkout.</p>
+          <p class="budget-note"><strong data-est-total>Total: CAD $2,998 for two, including the backup fund.</strong> This only works if the three hotel bookings stay within the $1,270 limit. Before you treat the budget as final, check the exact dates, room sizes, taxes, cancellation terms and total at checkout.</p>
         </div>
         <div class="card">
           <h3>Why this budget works</h3>
@@ -1622,6 +1706,7 @@
           </ul>
         </div>
       </div>
+      </details>
     </section>
 
     <!-- Flights -->
@@ -1635,7 +1720,7 @@
           <span class="city-tag" style="margin-bottom: 8px;">Going · Canada to Japan</span>
           <h3>Vancouver (YVR) → Osaka (ITM)</h3>
           <p class="meta-line">Leave Sat, Feb 13, 2027 · Arrive Sun, Feb 14 at 7:55 PM</p>
-          <p class="day-summary">Lands directly at Osaka Itami. Quoted fare earlier: CA$1,632 for two. Not included in the budget above. Re-check the fare and flight details, since they may have changed.</p>
+          <div class="flight-booking" data-flight-box="f1"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTAyLTEzagcIARIDWVZScgwIAxIIL20vMGRxeXdAAUABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgASgC&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1644,7 +1729,7 @@
           <span class="city-tag" style="margin-bottom: 8px;">Japan → India</span>
           <h3>Tokyo → Bhubaneswar (BBI)</h3>
           <p class="meta-line">Leave Tue, Feb 23, 2027</p>
-          <p class="day-summary">Use your booked ticket to confirm the Tokyo airport, the connecting airport, baggage handling and the terminal.</p>
+          <div class="flight-booking" data-flight-box="f2"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTAyLTIzagwIAxIIL20vMDdkZmtyBwgBEgNCQklAAUABSAFwAYIBCwj___________8BmAEC&amp;tfu=EgoIABAAGAAgASgC&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1653,7 +1738,7 @@
           <span class="city-tag" style="margin-bottom: 8px;">Bhubaneswar → Bengaluru</span>
           <h3>Bhubaneswar (BBI) → Bengaluru (BLR)</h3>
           <p class="meta-line">Leave Sat, Feb 6, 2027</p>
-          <p class="day-summary">Check the connection, baggage rules and arrival time on your booking. Flights are not included in the budget above.</p>
+          <div class="flight-booking" data-flight-box="f3"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDQkJJcgcIARIDQkxSQAFAAUgBcAGCAQsI____________AZgBAg&amp;hl=en&amp;gl=CA" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1662,7 +1747,7 @@
           <span class="city-tag" style="margin-bottom: 8px;">Coming back · Canada</span>
           <h3>Bengaluru (BLR) → Vancouver (YVR)</h3>
           <p class="meta-line">Leave Sun, Mar 7, 2027</p>
-          <p class="day-summary">Check the connecting city, transit rules, total travel time, and whether your bags are checked straight through to Vancouver.</p>
+          <div class="flight-booking" data-flight-box="f4"></div>
           <div class="map-links">
             <a class="ext-link primary" href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAzLTA3agcIARIDQkxScgcIARIDWVZSQAFAAUgBcAGCAQsI____________AZgBAg&amp;tfu=EgYIABAAGAA&amp;hl=en&amp;gl=ca&amp;curr=CAD" target="_blank" rel="noopener">Search on Google Flights</a>
           </div>
@@ -1814,6 +1899,7 @@
         el.textContent = formatMoney(cad, isApprox);
       });
       renderHotels();
+      renderFlights();
       renderDays();
       renderSpendBar();
     }
@@ -1826,7 +1912,7 @@
         area: "Namba, Osaka",
         nights: "2 nights · Sun, Feb 14 – Tue, Feb 16, 2027",
         cadRoomOnly: 260,
-        priceNote: "Budget estimate for 2 nights: about $260 CAD. This is a planning number, not a booked price.<br />If the real price is higher, compare other hotels in Namba.",
+        priceNote: "Budget estimate for 2 nights: about $260 CAD. If the real price is higher, compare other hotels in Namba.",
         konbini: "FamilyMart is in the building. Osaka Metro Namba is about 1 minute away and Nankai Namba about 2 minutes. Dotonbori, Hozenji Yokocho and Ura-Namba food spots are a short walk.<br />The hotel doesn't take cash, so bring a card or a supported QR-code payment.",
         mapQuery: "Sotetsu Fresa Inn Osaka Namba Station",
         url: "https://en.sotetsu-hotels.com/fresa-inn/namba-ekimae/"
@@ -1837,7 +1923,7 @@
         area: "Kyoto Station, Kyoto",
         nights: "3 nights · Tue, Feb 16 – Fri, Feb 19, 2027",
         cadRoomOnly: 440,
-        priceNote: "Budget estimate for 3 nights: about $440 CAD. A planning number, not a booked price.<br />This is the easy-train pick. For a hotel closer to food streets, check <a href=\"https://en.www.resol-hotel.jp/kyoto-s/\" target=\"_blank\" rel=\"noopener\">Hotel Resol Kyoto Shijo Muromachi</a> (near Shijo/Karasuma, Nishiki, Pontocho and Gion). Book it only if the total fits the $440 budget.",
+        priceNote: "Budget estimate for 3 nights: about $440 CAD.<br />This is the easy-train pick. For a hotel closer to food streets, check <a href=\"https://en.www.resol-hotel.jp/kyoto-s/\" target=\"_blank\" rel=\"noopener\">Hotel Resol Kyoto Shijo Muromachi</a> (near Shijo/Karasuma, Nishiki, Pontocho and Gion). Book it only if the total fits the $440 budget.",
         konbini: "A 2-minute walk from Kyoto Station, with a 24-hour 7-Eleven on the first floor. Kyoto Station has lots of places to eat, and the downtown food streets are a short subway or bus ride away.",
         mapQuery: "Via Inn Prime Kyotoeki Hachijoguchi Kyoto",
         url: "https://www.viainn.com/en/kyoto-h/"
@@ -1848,7 +1934,7 @@
         area: "Ueno & Okachimachi, Tokyo",
         nights: "4 nights · Fri, Feb 19 – Tue, Feb 23, 2027",
         cadRoomOnly: 570,
-        priceNote: "Budget estimate for 4 nights: about $570 CAD. A planning number, not a booked price.<br />Pick the 14.4 m² (about 155 sq ft) twin room if the price fits. The standard double is much smaller, about 9.7–10.2 m² (104–110 sq ft). For more space, compare <a href=\"https://en.www.resol-hotel.jp/ueno/\" target=\"_blank\" rel=\"noopener\">Hotel Resol Ueno</a> and keep the total within $570.",
+        priceNote: "Budget estimate for 4 nights: about $570 CAD.<br />Pick the 14.4 m² (about 155 sq ft) twin room if the price fits. The standard double is much smaller, about 9.7–10.2 m² (104–110 sq ft). For more space, compare <a href=\"https://en.www.resol-hotel.jp/ueno/\" target=\"_blank\" rel=\"noopener\">Hotel Resol Ueno</a> and keep the total within $570.",
         konbini: "Ueno-Hirokoji subway is about 1 minute away, JR Okachimachi about 3 minutes, and Ueno Station about 7 minutes. A convenience store is nearby, and the Ameyoko food stalls and restaurants are about a 2-minute walk.",
         mapQuery: "Sotetsu Fresa Inn Ueno-Okachimachi Tokyo",
         url: "https://en.sotetsu-hotels.com/fresa-inn/okachimachi/"
@@ -2978,7 +3064,9 @@
     const HOTEL_ALLOWANCE_CAD = 1270;    // planning allowance until you enter the booked price
     const EXP_CATS = ["Food", "Transit", "Sights", "Other"]; // hotels are not tracked here
 
-    let spendData = { expenses: {}, hotelPrices: {} }; // hotelPrices: booked price per hotel name (CAD)
+    // hotelPrices: booked price per hotel name (CAD). flightPrices: booked price per flight key (CAD).
+    // indiaSpendCad: total spent on the India leg (CAD), entered by hand.
+    let spendData = { expenses: {}, hotelPrices: {}, flightPrices: {} };
     try {
       const saved = JSON.parse(localStorage.getItem(SPEND_KEY) || "{}");
       spendData = Object.assign(spendData, saved);
@@ -3010,23 +3098,84 @@
       return Object.values(spendData.expenses).reduce((s, list) => s + sumCad(list), 0);
     }
 
+    // A booking counts only if it is above 0. 0 or an empty box means "not booked".
+    function hotelBooked(h) {
+      const v = spendData.hotelPrices && spendData.hotelPrices[h.name];
+      return typeof v === "number" && v > 0;
+    }
+
     // Hotel cost used in the budget: booked price if entered, otherwise the planning amount
     function hotelPriceFor(h) {
-      const v = spendData.hotelPrices && spendData.hotelPrices[h.name];
-      return typeof v === "number" ? v : h.cadRoomOnly;
+      return hotelBooked(h) ? spendData.hotelPrices[h.name] : h.cadRoomOnly;
     }
 
     function hotelCadUsed() {
       return HOTELS.reduce((s, h) => s + hotelPriceFor(h), 0);
     }
 
+    // Flight bookings (keys match data-flight-box on the flight cards). Only booked prices count.
+    const FLIGHT_KEYS = ["f1", "f2", "f3", "f4"];
+
+    function flightPriceFor(key) {
+      const v = spendData.flightPrices && spendData.flightPrices[key];
+      return typeof v === "number" && v > 0 ? v : null;
+    }
+
+    function flightsCad() {
+      return FLIGHT_KEYS.reduce((s, k) => s + (flightPriceFor(k) || 0), 0);
+    }
+
+    function indiaCad() {
+      return typeof spendData.indiaSpendCad === "number" ? spendData.indiaSpendCad : 0;
+    }
+
     function availableCad() {
       return GROUND_BUDGET_CAD - hotelCadUsed();
+    }
+
+    // Booking boxes on the flight cards (same pattern as the hotel cards)
+    function renderFlights() {
+      document.querySelectorAll("[data-flight-box]").forEach((box) => {
+        const key = box.dataset.flightBox;
+        const v = flightPriceFor(key);
+        box.innerHTML = `
+          <div class="booking-box">
+            <div class="booking-status">${
+              v !== null
+                ? `Booked: <strong>${formatMoney(v)}</strong>`
+                : "Not booked yet. Enter the total after you book."
+            }</div>
+            <div class="booking-form">
+              <input type="number" class="flight-price-input" min="0" step="any" inputmode="decimal" placeholder="Booked flight total (CAD $)" aria-label="Booked flight total in CAD" />
+              <button type="button" class="copy-btn flight-save" data-flight="${key}">Save booking</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    // Budget estimate (reference): the hotel row, its bar and the total follow the hotel prices entered on the cards
+    const NON_HOTEL_ESTIMATE_CAD = 650 + 570 + 118 + 210 + 180; // food, trains, bag & SIMs, sights, backup fund
+    function renderBudgetEstimate() {
+      const hotels = hotelCadUsed();
+      const allBooked = HOTELS.every((h) => hotelBooked(h));
+      const hotelEl = document.querySelector("[data-est-hotels]");
+      if (hotelEl) {
+        hotelEl.dataset.cad = hotels;
+        hotelEl.textContent = formatMoney(hotels, !allBooked);
+      }
+      document.querySelectorAll("[data-est-bar]").forEach((el) => {
+        el.style.width = `${(hotels / GROUND_BUDGET_CAD) * 100}%`;
+      });
+      const totalEl = document.querySelector("[data-est-total]");
+      if (totalEl) {
+        totalEl.textContent = `Total: CAD $${Math.round(hotels + NON_HOTEL_ESTIMATE_CAD).toLocaleString("en-CA")} for two, including the backup fund.`;
+      }
     }
 
     function renderSpendBar() {
       const bar = document.getElementById("spendBar");
       if (!bar) return;
+      renderBudgetEstimate();
       const spent = totalSpentCad();
       const avail = availableCad();
       const left = avail - spent;
@@ -3062,6 +3211,11 @@
           </div>`;
       }).join("");
 
+      const flights = flightsCad();
+      const india = indiaCad();
+      const indiaSet = indiaCad() > 0; // 0 counts as not entered
+      const overall = spent + flights + india;
+
       const hotelNote = "Hotel costs come from the hotel cards (planning amounts until you enter a booking). Not counted in spending.";
 
       bar.innerHTML = `
@@ -3088,6 +3242,27 @@
               </div>
             </div>
             <div class="donut-legend">${legendRows}</div>
+          </div>
+        </div>
+        <div class="cat-breakdown overall-box">
+          <h5>Overall trip spending</h5>
+          <div class="overall-total"><strong>${formatMoney(overall)}</strong></div>
+          <div class="overall-rows">
+            <div><span>Ground spending (day cards)</span><span>${formatMoney(spent)}</span></div>
+            <div><span>Flights booked (on top of the ground budget)</span><span>${formatMoney(flights)}</span></div>
+            <div><span>India trip spend</span><span>${formatMoney(india)}</span></div>
+          </div>
+          <div class="booking-box india-form">
+            <div class="booking-status">${
+              indiaSet
+                ? `India trip spend saved: <strong>${formatMoney(india)}</strong>`
+                : "India trip spend: not entered yet."
+            }</div>
+            <div class="booking-form">
+              <input type="number" class="india-price-input" min="0" step="any" inputmode="decimal" placeholder="Total spent in India (CAD $)" aria-label="Total spent in India in CAD" />
+              <button type="button" class="copy-btn india-save">Save India spend</button>
+            </div>
+            <small class="booking-hint">Enter your total spending for the India leg. Clear the box and save to remove it.</small>
           </div>
         </div>
         <div class="spend-foot hotel-note">
@@ -3212,11 +3387,13 @@
           alert("This isn't a backup file from this trip page.");
           return;
         }
-        if (!confirm("Replace the spending, hotel total and checklist ticks saved on this device with the ones in this file?")) return;
+        if (!confirm("Replace the spending, hotel and flight bookings, India spend and checklist ticks saved on this device with the ones in this file?")) return;
 
         spendData = {
           expenses: sanitizeExpenses(data.spend.expenses),
-          hotelPrices: data.spend.hotelPrices && typeof data.spend.hotelPrices === "object" ? data.spend.hotelPrices : {}
+          hotelPrices: data.spend.hotelPrices && typeof data.spend.hotelPrices === "object" ? data.spend.hotelPrices : {},
+          flightPrices: data.spend.flightPrices && typeof data.spend.flightPrices === "object" ? data.spend.flightPrices : {},
+          indiaSpendCad: typeof data.spend.indiaSpendCad === "number" && isFinite(data.spend.indiaSpendCad) && data.spend.indiaSpendCad >= 0 ? data.spend.indiaSpendCad : undefined
         };
         checkedIds = data.checklist && typeof data.checklist === "object" ? data.checklist : {};
         dailyPrepChecked = data.dailyPrep && typeof data.dailyPrep === "object" ? data.dailyPrep : {};
@@ -3228,6 +3405,7 @@
         renderTodos();
         renderDays();
         renderHotels();
+        renderFlights();
         renderSpendBar();
         alert("Backup loaded.");
       };
@@ -3492,7 +3670,7 @@
             <div class="price-pill">${formatMoney(h.cadRoomOnly, true)} for the room</div>
             <div class="booking-box">
               <div class="booking-status">${
-                typeof (spendData.hotelPrices && spendData.hotelPrices[h.name]) === "number"
+                hotelBooked(h)
                   ? `Booked: <strong>${formatMoney(spendData.hotelPrices[h.name])}</strong>`
                   : `Not booked yet. Planning amount: <strong>${formatMoney(h.cadRoomOnly, true)}</strong>`
               }</div>
@@ -3500,12 +3678,10 @@
                 <input type="number" class="hotel-price-input" min="0" step="any" inputmode="decimal" placeholder="Booked room total (CAD $)" aria-label="Booked room total in CAD" />
                 <button type="button" class="copy-btn hotel-save" data-hotel="${idx}">Save booking</button>
               </div>
-              <small class="booking-hint">Clear the box and save to go back to the planning amount.</small>
             </div>
             <p class="price-note">${h.priceNote}</p>
             <div class="konbini-note"><strong>Nearby stores &amp; food</strong><br />${h.konbini}</div>
             <div class="map-links">
-              <a class="ext-link primary" href="${h.url}" target="_blank" rel="noopener">Hotel website</a>
               <a class="map-link" href="${gmapUrl(h.mapQuery)}" target="_blank" rel="noopener">📍 Google Maps</a>
             </div>
           </div>
@@ -3652,6 +3828,42 @@
       if (del) removeExpense(del.dataset.day, del.dataset.id);
     });
 
+    // Flight booking prices entered on the flight cards
+    document.getElementById("flights").addEventListener("click", (e) => {
+      const btn = e.target.closest(".flight-save");
+      if (!btn) return;
+      const input = btn.parentElement.querySelector(".flight-price-input");
+      const raw = input.value.trim();
+      const v = parseFloat(raw);
+      if (raw !== "" && (isNaN(v) || v < 0)) {
+        input.focus();
+        return;
+      }
+      spendData.flightPrices = spendData.flightPrices || {};
+      if (raw === "") delete spendData.flightPrices[btn.dataset.flight];
+      else spendData.flightPrices[btn.dataset.flight] = v;
+      saveSpend();
+      renderFlights();
+      renderSpendBar();
+    });
+
+    // India trip spend entered in the expense tracker
+    document.getElementById("spendBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".india-save");
+      if (!btn) return;
+      const input = btn.parentElement.querySelector(".india-price-input");
+      const raw = input.value.trim();
+      const v = parseFloat(raw);
+      if (raw !== "" && (isNaN(v) || v < 0)) {
+        input.focus();
+        return;
+      }
+      if (raw === "") delete spendData.indiaSpendCad;
+      else spendData.indiaSpendCad = v;
+      saveSpend();
+      renderSpendBar();
+    });
+
     // Hotel booking prices entered on the hotel cards
     document.getElementById("hotelsContainer").addEventListener("click", (e) => {
       const btn = e.target.closest(".hotel-save");
@@ -3746,6 +3958,7 @@
     renderTodos();
     renderDays();
     renderHotels();
+    renderFlights();
     renderRestaurants();
     updateCurrencyUI();
   </script>
