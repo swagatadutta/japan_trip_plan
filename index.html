@@ -1239,6 +1239,48 @@
       .fd-layover { grid-template-columns: 1fr 1fr 1fr; }
     }
 
+    .city-maps { display: flex; flex-direction: column; gap: 10px; }
+
+    .city-details > summary {
+      cursor: pointer;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      color: var(--indigo);
+      list-style: none;
+    }
+
+    .city-details > summary::-webkit-details-marker { display: none; }
+
+    .city-details[open] > summary { margin-bottom: 8px; }
+
+    .city-details .map-list { padding: 0 16px 12px; }
+
+    .city-details > summary small {
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .city-details > .cards-grid { padding: 4px 0 8px; }
+
+    .map-list { list-style: none; margin: 0; padding: 0; }
+
+    .map-list li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .map-list .map-link { min-height: 40px; display: inline-flex; align-items: center; }
+    .map-day { color: var(--ink-muted); }
+
     .hotel-note { margin-top: 10px; }
 
     .resto-filter {
@@ -1650,6 +1692,7 @@
       <a href="#hotels">Hotels</a>
       <a href="#transit">Trains &amp; Luggage</a>
       <a href="#restaurants">Places to Eat</a>
+      <a href="#maps">Activity Map</a>
     </nav>
     <div class="side-backup">
       <strong>Save &amp; backup</strong>
@@ -1908,7 +1951,16 @@
         </label>
         <span class="resto-count" id="restoCount"></span>
       </div>
-      <div class="cards-grid" id="restaurantsContainer"></div>
+      <div class="city-maps" id="restaurantsContainer"></div>
+    </section>
+
+    <!-- Map reference: potential activities by city -->
+    <section id="maps">
+      <div class="section-head">
+        <h2>Map: Potential Activities by City</h2>
+        <p>Places from the "Done today" lists and the Mount Fuji backup. Tap a place to open it in Google Maps.</p>
+      </div>
+      <div class="city-maps" id="cityMaps"></div>
     </section>
   </main>
 
@@ -3873,8 +3925,7 @@
           (restoPlace === "All" || restoPlaceOf(r) === restoPlace)
       );
       document.getElementById("restoCount").textContent = `Showing ${list.length} of ${RESTAURANTS.length} places`;
-      container.innerHTML = list.map(
-        (r) => `
+      const cardHtml = (r) => `
           <div class="card resto-card">
             <span class="city-tag" style="margin-bottom: 8px;">${r.city}</span>
             <h3>${r.name}</h3>
@@ -3883,8 +3934,26 @@
               <a class="map-link" href="${gmapUrl(r.mapQuery)}" target="_blank" rel="noopener">📍 Open in Google Maps</a>
             </div>
           </div>
-        `
-      ).join("");
+        `;
+      // One expandable section per place. Sections open automatically while a filter is set.
+      const PLACE_ORDER = [
+        ["Osaka", "Osaka"],
+        ["Kyoto", "Kyoto & Arashiyama"],
+        ["Nara", "Nara"],
+        ["Tokyo", "Tokyo"],
+        ["Fuji", "Fuji route"],
+        ["Airport", "Airport"]
+      ];
+      const filtersOn = restoDay !== "All" || restoPlace !== "All";
+      container.innerHTML = PLACE_ORDER.map(([key, label]) => {
+        const group = list.filter((r) => restoPlaceOf(r) === key);
+        if (!group.length) return "";
+        return `
+          <details class="city-details" ${filtersOn ? "open" : ""}>
+            <summary>${label} <small>${group.length} ${group.length === 1 ? "place" : "places"}</small></summary>
+            <div class="cards-grid">${group.map(cardHtml).join("")}</div>
+          </details>`;
+      }).join("");
     }
 
     // ---------- Render: checklist ----------
@@ -4161,6 +4230,57 @@
     }
 
 
+    // Map reference: the places listed in DONE_TODAY for each city, plus the Fuji backup places
+    const CITY_MAP_GROUPS = [
+      { city: "Osaka", query: "Osaka, Japan", days: [1, 2] },
+      { city: "Kyoto & Arashiyama", query: "Kyoto, Japan", days: [3, 4] },
+      { city: "Nara", query: "Nara, Japan", days: [5] },
+      { city: "Tokyo", query: "Tokyo, Japan", days: [6, 7, 8, 9, 10] },
+      { city: "Mount Fuji backup", query: "Kawaguchiko, Japan", places: ["Lake Kawaguchi", "Chureito Pagoda"] }
+    ];
+
+    // Remove the bracketed notes, e.g. "Dotonbori (optional)" becomes "Dotonbori"
+    function placeName(txt) {
+      return txt.replace(/\s*\(.*?\)/g, "").trim();
+    }
+
+    function renderCityMaps() {
+      const container = document.getElementById("cityMaps");
+      if (!container) return;
+      container.innerHTML = CITY_MAP_GROUPS.map((g) => {
+        const seen = new Set();
+        const rows = [];
+        if (g.places) {
+          g.places.forEach((p) => rows.push({ txt: p, day: null }));
+        } else {
+          g.days.forEach((n) =>
+            (DONE_TODAY[n] || []).forEach((txt) => {
+              if (txt.startsWith("No sightseeing")) return;
+              rows.push({ txt, day: n });
+            })
+          );
+        }
+        const items = rows
+          .filter((r) => {
+            const key = placeName(r.txt);
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          })
+          .map((r) => `
+            <li>
+              <a class="map-link" href="${gmapUrl(`${placeName(r.txt)}, ${g.query}`)}" target="_blank" rel="noopener">📍 ${escapeHtml(r.txt)}</a>
+              ${r.day ? `<small class="map-day">Day ${r.day}</small>` : ""}
+            </li>`)
+          .join("");
+        return `
+          <details class="city-details">
+            <summary>${g.city}</summary>
+            <ul class="map-list">${items}</ul>
+          </details>`;
+      }).join("");
+    }
+
     // Initial render
     renderTodos();
     renderDays();
@@ -4168,6 +4288,7 @@
     renderFlights();
     renderFlightDetails();
     renderRestaurants();
+    renderCityMaps();
     updateCurrencyUI();
   </script>
 </body>
