@@ -1691,8 +1691,8 @@
             <div class="bar-track"><div class="bar-fill sage" style="width: 7%;"></div></div>
           </div>
           <div class="budget-item">
-            <div class="budget-row"><span>Backup fund for price changes</span><span data-cad="180">~$180 CAD</span></div>
-            <div class="bar-track"><div class="bar-fill accent" style="width: 6%;"></div></div>
+            <div class="budget-row"><span>Backup fund for price changes</span><span data-est-backup data-cad="182">~$182 CAD</span></div>
+            <div class="bar-track"><div class="bar-fill accent" data-est-backup-bar style="width: 6%;"></div></div>
           </div>
           <p class="budget-note"><strong data-est-total>Total: CAD $2,998 for two, including the backup fund.</strong> This only works if the three hotel bookings stay within the $1,270 limit. Before you treat the budget as final, check the exact dates, room sizes, taxes, cancellation terms and total at checkout.</p>
         </div>
@@ -3154,21 +3154,32 @@
     }
 
     // Budget estimate (reference): the hotel row, its bar and the total follow the hotel prices entered on the cards
-    const NON_HOTEL_ESTIMATE_CAD = 650 + 570 + 118 + 210 + 180; // food, trains, bag & SIMs, sights, backup fund
+    // Planned spending other than hotels and the backup fund: food, trains, bag & SIMs, sights
+    const PLANNED_NON_HOTEL_CAD = 650 + 570 + 118 + 210;
     function renderBudgetEstimate() {
       const hotels = hotelCadUsed();
       const allBooked = HOTELS.every((h) => hotelBooked(h));
+      // Backup fund = what is left of the ground budget after hotels and planned spending
+      const backup = Math.max(0, GROUND_BUDGET_CAD - hotels - PLANNED_NON_HOTEL_CAD);
       const hotelEl = document.querySelector("[data-est-hotels]");
       if (hotelEl) {
         hotelEl.dataset.cad = hotels;
         hotelEl.textContent = formatMoney(hotels, !allBooked);
       }
+      const backupEl = document.querySelector("[data-est-backup]");
+      if (backupEl) {
+        backupEl.dataset.cad = backup;
+        backupEl.textContent = formatMoney(backup, !allBooked);
+      }
       document.querySelectorAll("[data-est-bar]").forEach((el) => {
         el.style.width = `${(hotels / GROUND_BUDGET_CAD) * 100}%`;
       });
+      document.querySelectorAll("[data-est-backup-bar]").forEach((el) => {
+        el.style.width = `${(backup / GROUND_BUDGET_CAD) * 100}%`;
+      });
       const totalEl = document.querySelector("[data-est-total]");
       if (totalEl) {
-        totalEl.textContent = `Total: CAD $${Math.round(hotels + NON_HOTEL_ESTIMATE_CAD).toLocaleString("en-CA")} for two, including the backup fund.`;
+        totalEl.textContent = `Total: CAD $${Math.round(hotels + PLANNED_NON_HOTEL_CAD + backup).toLocaleString("en-CA")} for two, including the backup fund.`;
       }
     }
 
@@ -3294,11 +3305,11 @@
           <h4>💰 Spending on this day</h4>
           <ul class="exp-list">${items}</ul>
           <div class="exp-form">
-            <input type="text" class="exp-label" placeholder="What did you buy?" maxlength="60" />
+            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Amount" />
             <select class="exp-cat" aria-label="Category">
               ${EXP_CATS.map((c) => `<option>${c}</option>`).join("")}
             </select>
-            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Amount" />
+            <input type="text" class="exp-label" placeholder="What did you buy? (optional)" maxlength="60" />
             <select class="exp-cur" aria-label="Currency">
               <option value="CAD">CAD $</option>
               <option value="JPY">JPY ¥</option>
@@ -3419,11 +3430,11 @@
       return `
         <li class="exp-editing">
           <div class="exp-form exp-edit-form">
-            <input type="text" class="exp-label" value="${escapeHtml(e.label)}" maxlength="60" aria-label="Item name" />
+            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" value="${Math.round(e.cad * 100) / 100}" aria-label="Amount" />
             <select class="exp-cat" aria-label="Category">
               ${EXP_CATS.map((c) => `<option ${c === e.cat ? "selected" : ""}>${c}</option>`).join("")}
             </select>
-            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" value="${Math.round(e.cad * 100) / 100}" aria-label="Amount" />
+            <input type="text" class="exp-label" value="${escapeHtml(e.label)}" maxlength="60" aria-label="Item name" />
             <select class="exp-cur" aria-label="Currency">
               <option value="CAD" selected>CAD $</option>
               <option value="JPY">JPY ¥</option>
@@ -3441,11 +3452,11 @@
       const day = btn.dataset.day;
       const id = btn.dataset.id;
       const labelEl = form.querySelector(".exp-label");
-      const label = labelEl.value.trim();
       const cat = form.querySelector(".exp-cat").value;
+      const label = labelEl.value.trim() || cat;
       const amt = parseFloat(form.querySelector(".exp-amt").value);
       const cur = form.querySelector(".exp-cur").value;
-      if (!label || isNaN(amt) || amt < 0) {
+      if (isNaN(amt) || amt < 0) {
         labelEl.focus();
         return;
       }
@@ -3463,11 +3474,11 @@
       const form = btn.closest(".exp-form");
       const day = btn.dataset.day;
       const labelEl = form.querySelector(".exp-label");
-      const label = labelEl.value.trim();
       const cat = form.querySelector(".exp-cat").value;
+      const label = labelEl.value.trim() || cat;
       const amt = parseFloat(form.querySelector(".exp-amt").value);
       const cur = form.querySelector(".exp-cur").value;
-      if (!label || isNaN(amt) || amt < 0) {
+      if (isNaN(amt) || amt < 0) {
         labelEl.focus();
         return;
       }
