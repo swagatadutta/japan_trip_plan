@@ -628,6 +628,329 @@
       color: var(--ink-muted);
     }
 
+    /* ---------- Money tracker ---------- */
+    .spend-bar {
+      width: calc(100% - 28px);
+      max-width: 1132px;
+      margin: 20px auto 0;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .spend-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1rem;
+    }
+
+    .spend-head .over { color: var(--accent); font-weight: 700; }
+    .spend-head .left { color: var(--sage); font-weight: 700; }
+
+    .spend-track {
+      height: 12px;
+      margin: 10px 0 6px;
+    }
+
+    .spend-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .cat-breakdown {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cat-breakdown h5 {
+      font-size: 0.9rem;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .donut {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .donut-hole {
+      position: absolute;
+      inset: 30px;
+      background: var(--surface);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .donut-hole strong {
+      font-size: 0.85rem;
+      color: var(--indigo);
+      line-height: 1.2;
+    }
+
+    .donut-hole small {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .donut-legend {
+      flex: 1;
+      min-width: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 14px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+
+    .cat-value {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .cat-value small {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .hotel-input {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .hotel-input input {
+      min-height: 44px;
+      width: 150px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+    }
+
+    .hotel-input small {
+      flex-basis: 100%;
+      color: var(--ink-muted);
+    }
+
+    .spend-box {
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .spend-box h4 {
+      font-size: 0.95rem;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 10px;
+    }
+
+    .exp-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.93rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .exp-name { flex: 1; min-width: 120px; }
+    .exp-list strong { white-space: nowrap; }
+
+    .exp-del {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      min-width: 40px;
+      min-height: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .side-backup {
+      margin: 8px;
+      padding: 14px 10px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .side-backup strong { color: var(--indigo); font-size: 1rem; }
+
+    .side-status {
+      font-size: 0.85rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    .side-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--indigo);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .side-status {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .side-status-title {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .side-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--indigo);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .side-details ul {
+      list-style: none;
+      padding-left: 2px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .side-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .backup-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-del:hover { color: var(--accent); }
+
+    .exp-edit {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      min-width: 40px;
+      min-height: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .exp-edit:hover { color: var(--indigo); }
+
+    .exp-list li.exp-editing {
+      display: block;
+      border-bottom: none;
+    }
+
+    .exp-list li.exp-editing small { display: block; margin-top: 6px; }
+
+    .exp-empty {
+      color: var(--ink-muted);
+      font-style: italic;
+      border-bottom: none !important;
+    }
+
+    .exp-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exp-form input, .exp-form select {
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .exp-label { flex: 1 1 180px; }
+    .exp-amt { width: 110px; }
+
+    .day-total {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 1rem;
+      color: var(--indigo);
+    }
+
+    .day-total strong { color: var(--sage); }
+
     /* ---------- Day extras: timeline & transit ---------- */
     .extra-box {
       margin-top: 14px;
@@ -669,6 +992,49 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .check-switch {
+      display: flex;
+      gap: 4px;
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .check-tab {
+      flex: 1;
+      min-height: 40px;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .check-tab.active {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .done-box {
+      background: var(--indigo-soft);
+      border-color: rgba(27, 38, 59, 0.2);
+    }
+
+    .done-box .next-day-title,
+    .done-box .next-day-count { color: var(--indigo); }
+
+    .next-day-title small {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      text-transform: none;
     }
 
     a.resto-pin {
@@ -1016,6 +1382,14 @@
       <a href="#transit">Trains &amp; Luggage</a>
       <a href="#restaurants">Places to Eat</a>
     </nav>
+    <div class="side-backup">
+      <strong>Save &amp; backup</strong>
+      <div class="side-status" id="saveStatus"></div>
+      <button type="button" class="side-btn" id="exportBtn">⬇ Export backup</button>
+      <button type="button" class="side-btn" id="importBtn">⬆ Import backup</button>
+      <p class="side-note">Export saves your spending, hotel total and all checklist ticks to a file. Import loads that file on this device.</p>
+      <input type="file" id="importFile" accept="application/json,.json" hidden />
+    </div>
   </aside>
 
   <div class="hero" id="top">
@@ -1057,6 +1431,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Money tracker: spent vs ground budget left (hotels excluded from spending) -->
+  <div class="spend-bar" id="spendBar" aria-live="polite"></div>
 
   <main>
     <!-- Checklist -->
@@ -1300,6 +1677,8 @@
         el.textContent = formatMoney(cad, isApprox);
       });
       renderHotels();
+      renderDays();
+      renderSpendBar();
     }
 
     // ---------- Data ----------
@@ -2314,6 +2693,382 @@
       `;
     }
 
+    // ---------- Money tracker ----------
+    const SPEND_KEY = "japan_winter_2027_spend_v1";
+    const GROUND_BUDGET_CAD = 3000;      // total ground budget
+    const HOTEL_ALLOWANCE_CAD = 1270;    // planning allowance until you enter the booked price
+    const EXP_CATS = ["Food", "Transit", "Sights", "Other"]; // hotels are not tracked here
+
+    let spendData = { expenses: {}, hotelCad: null };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SPEND_KEY) || "{}");
+      spendData = Object.assign(spendData, saved);
+    } catch (e) {}
+
+    function saveSpend() {
+      try {
+        localStorage.setItem(SPEND_KEY, JSON.stringify(spendData));
+      } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function dayExpenses(day) {
+      return spendData.expenses[day] || [];
+    }
+
+    function sumCad(list) {
+      return list.reduce((s, e) => s + e.cad, 0);
+    }
+
+    function totalSpentCad() {
+      return Object.values(spendData.expenses).reduce((s, list) => s + sumCad(list), 0);
+    }
+
+    function hotelCadUsed() {
+      return spendData.hotelCad != null ? spendData.hotelCad : HOTEL_ALLOWANCE_CAD;
+    }
+
+    function availableCad() {
+      return GROUND_BUDGET_CAD - hotelCadUsed();
+    }
+
+    function renderSpendBar() {
+      const bar = document.getElementById("spendBar");
+      if (!bar) return;
+      const spent = totalSpentCad();
+      const avail = availableCad();
+      const left = avail - spent;
+      const over = left < 0;
+      const pct = Math.min(100, Math.max(0, (spent / avail) * 100));
+      // Spending per category, across all days
+      const byCat = {};
+      EXP_CATS.forEach((c) => (byCat[c] = 0));
+      Object.values(spendData.expenses).forEach((list) =>
+        list.forEach((e) => (byCat[e.cat] = (byCat[e.cat] || 0) + e.cad))
+      );
+      // Donut: one slice per category, sized by its share of total spending
+      const SLICE_COLORS = { Food: "#1B263B", Transit: "#C84B31", Sights: "#2D6A4F", Other: "#E69B3D" };
+      let acc = 0;
+      const stops = [];
+      EXP_CATS.forEach((c) => {
+        const v = byCat[c] || 0;
+        if (spent > 0 && v > 0) {
+          const start = acc;
+          acc += (v / spent) * 100;
+          stops.push(`${SLICE_COLORS[c]} ${start}% ${acc}%`);
+        }
+      });
+      const ring = spent > 0 ? `conic-gradient(${stops.join(", ")})` : "conic-gradient(var(--border) 0% 100%)";
+      const legendRows = EXP_CATS.map((c) => {
+        const v = byCat[c] || 0;
+        const share = spent > 0 ? (v / spent) * 100 : 0;
+        return `
+          <div class="legend-row">
+            <span class="swatch" style="background: ${SLICE_COLORS[c]};"></span>
+            <span>${c}</span>
+            <span class="cat-value">${formatMoney(v)} <small>(${Math.round(share)}%)</small></span>
+          </div>`;
+      }).join("");
+
+      const hotelNote = spendData.hotelCad != null
+        ? "Hotel total entered. Hotels are not counted in spending."
+        : "Using the hotel planning allowance until you enter your booked price. Hotels are not counted in spending.";
+
+      bar.innerHTML = `
+        <div class="spend-head">
+          <strong>Spent so far: ${formatMoney(spent)}</strong>
+          ${over
+            ? `<span class="over">Over by ${formatMoney(-left)}</span>`
+            : `<span class="left">Left: ${formatMoney(left)}</span>`}
+        </div>
+        <div class="bar-track spend-track">
+          <div class="bar-fill ${over ? "accent" : "sage"}" style="width: ${pct}%;"></div>
+        </div>
+        <div class="spend-foot">
+          <span>Ground budget after hotels: ${formatMoney(avail)}</span>
+          <span>${Math.round(pct)}% used</span>
+        </div>
+        <div class="cat-breakdown">
+          <h5>Spent by category</h5>
+          <div class="donut-wrap">
+            <div class="donut" style="background: ${ring};" role="img" aria-label="Spending by category donut chart">
+              <div class="donut-hole">
+                <strong>${formatMoney(spent)}</strong>
+                <small>spent</small>
+              </div>
+            </div>
+            <div class="donut-legend">${legendRows}</div>
+          </div>
+        </div>
+        <div class="hotel-input">
+          <label for="hotelInput">Final hotel booking total (CAD $):</label>
+          <input type="number" id="hotelInput" min="0" step="any" inputmode="decimal"
+                 placeholder="${HOTEL_ALLOWANCE_CAD}" value="${spendData.hotelCad != null ? spendData.hotelCad : ""}" />
+          <button type="button" class="copy-btn" id="saveHotelBtn">Save hotel total</button>
+          <small>${hotelNote}</small>
+        </div>
+      `;
+    }
+
+    function renderSpend(d) {
+      const list = dayExpenses(d.day);
+      const items = list.length
+        ? list
+            .map((e) =>
+              editingExpense === `${d.day}:${e.id}`
+                ? renderExpenseEditor(d, e)
+                : `
+            <li>
+              <span class="exp-name">${escapeHtml(e.label)}</span>
+              <span class="cat-tag">${e.cat}</span>
+              <strong>${formatMoney(e.cad)}</strong>
+              <button type="button" class="exp-edit" data-day="${d.day}" data-id="${e.id}" aria-label="Edit ${escapeHtml(e.label)}">✎</button>
+              <button type="button" class="exp-del" data-day="${d.day}" data-id="${e.id}" aria-label="Remove ${escapeHtml(e.label)}">✕</button>
+            </li>`
+            )
+            .join("")
+        : `<li class="exp-empty">Nothing added yet.</li>`;
+      return `
+        <div class="spend-box">
+          <h4>💰 Spending on this day</h4>
+          <ul class="exp-list">${items}</ul>
+          <div class="exp-form">
+            <input type="text" class="exp-label" placeholder="What did you buy?" maxlength="60" />
+            <select class="exp-cat" aria-label="Category">
+              ${EXP_CATS.map((c) => `<option>${c}</option>`).join("")}
+            </select>
+            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Amount" />
+            <select class="exp-cur" aria-label="Currency">
+              <option value="CAD">CAD $</option>
+              <option value="JPY">JPY ¥</option>
+            </select>
+            <button type="button" class="copy-btn exp-add" data-day="${d.day}">Add</button>
+          </div>
+          <div class="day-total">End-of-day total: <strong>${formatMoney(sumCad(list))}</strong></div>
+        </div>
+      `;
+    }
+
+    // Shows how much checklist progress is saved on this device (side menu)
+    function renderSaveStatus() {
+      const el = document.getElementById("saveStatus");
+      if (!el) return;
+      const ticked = Object.values(checkedIds).filter(Boolean).length;
+      const dayTicked = Object.values(dailyPrepChecked).filter(Boolean).length;
+      const rows = DAYS.map((d) => {
+        const todayItems = DONE_TODAY[d.day] || [];
+        const todayDone = todayItems.filter((_, i) => !!dailyPrepChecked[`t${d.day}_${i}`]).length;
+        const prepItems = d.nextDayPrep.items;
+        const prepDone = prepItems.filter((_, i) => !!dailyPrepChecked[`d${d.day}_${i}`]).length;
+        return `<li>Day ${d.day}: today ${todayDone} of ${todayItems.length} · prep for tomorrow ${prepDone} of ${prepItems.length}</li>`;
+      }).join("");
+      el.innerHTML = `
+        <span class="side-status-title">Saved on this device</span>
+        <span>Before You Go: ${ticked} of ${TODOS.length} ticked</span>
+        <span>Day checklists: ${dayTicked} ticked</span>
+        <details class="side-details">
+          <summary>Progress by day</summary>
+          <ul>${rows}</ul>
+        </details>
+      `;
+    }
+
+    // ---------- Backup: export to a file, import from a file ----------
+    function exportBackup() {
+      const data = {
+        app: "japan-trip-2027",
+        version: 1,
+        exported: new Date().toISOString(),
+        spend: spendData,
+        checklist: checkedIds,
+        dailyPrep: dailyPrepChecked
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `japan-trip-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Keep only well-formed expenses from an imported file
+    function sanitizeExpenses(raw) {
+      const out = {};
+      if (!raw || typeof raw !== "object") return out;
+      Object.keys(raw).forEach((day) => {
+        if (!Array.isArray(raw[day])) return;
+        out[day] = raw[day]
+          .filter((e) => e && typeof e.label === "string" && typeof e.cad === "number" && isFinite(e.cad) && e.cad >= 0)
+          .map((e) => ({
+            id: String(e.id || Date.now() + Math.random()),
+            label: e.label.slice(0, 60),
+            cat: EXP_CATS.includes(e.cat) ? e.cat : "Other",
+            cad: e.cad
+          }));
+      });
+      return out;
+    }
+
+    function importBackup(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        let data;
+        try {
+          data = JSON.parse(reader.result);
+        } catch (err) {
+          alert("This file can't be read. Choose a backup file exported from this page.");
+          return;
+        }
+        if (!data || data.app !== "japan-trip-2027" || !data.spend) {
+          alert("This isn't a backup file from this trip page.");
+          return;
+        }
+        if (!confirm("Replace the spending, hotel total and checklist ticks saved on this device with the ones in this file?")) return;
+
+        spendData = {
+          expenses: sanitizeExpenses(data.spend.expenses),
+          hotelCad: typeof data.spend.hotelCad === "number" ? data.spend.hotelCad : null
+        };
+        checkedIds = data.checklist && typeof data.checklist === "object" ? data.checklist : {};
+        dailyPrepChecked = data.dailyPrep && typeof data.dailyPrep === "object" ? data.dailyPrep : {};
+        editingExpense = null;
+
+        saveSpend();
+        saveChecked();
+        saveDailyPrep();
+        renderTodos();
+        renderDays();
+        renderSpendBar();
+        alert("Backup loaded.");
+      };
+      reader.readAsText(file);
+    }
+
+    // Editing one expense at a time: "day:id" of the row being edited, or null
+    let editingExpense = null;
+
+    function renderExpenseEditor(d, e) {
+      return `
+        <li class="exp-editing">
+          <div class="exp-form exp-edit-form">
+            <input type="text" class="exp-label" value="${escapeHtml(e.label)}" maxlength="60" aria-label="Item name" />
+            <select class="exp-cat" aria-label="Category">
+              ${EXP_CATS.map((c) => `<option ${c === e.cat ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            <input type="number" class="exp-amt" min="0" step="any" inputmode="decimal" value="${Math.round(e.cad * 100) / 100}" aria-label="Amount" />
+            <select class="exp-cur" aria-label="Currency">
+              <option value="CAD" selected>CAD $</option>
+              <option value="JPY">JPY ¥</option>
+            </select>
+            <button type="button" class="copy-btn exp-save" data-day="${d.day}" data-id="${e.id}">Save</button>
+            <button type="button" class="reset-btn exp-cancel" data-day="${d.day}">Cancel</button>
+          </div>
+          <small class="leg-tip">The amount shows in CAD. Pick JPY only if you're typing a yen amount.</small>
+        </li>
+      `;
+    }
+
+    function saveExpenseEdit(btn) {
+      const form = btn.closest(".exp-edit-form");
+      const day = btn.dataset.day;
+      const id = btn.dataset.id;
+      const labelEl = form.querySelector(".exp-label");
+      const label = labelEl.value.trim();
+      const cat = form.querySelector(".exp-cat").value;
+      const amt = parseFloat(form.querySelector(".exp-amt").value);
+      const cur = form.querySelector(".exp-cur").value;
+      if (!label || isNaN(amt) || amt < 0) {
+        labelEl.focus();
+        return;
+      }
+      const cad = cur === "JPY" ? amt / FX_RATE : amt;
+      spendData.expenses[day] = dayExpenses(day).map((e) =>
+        e.id === id ? { ...e, label, cat, cad } : e
+      );
+      editingExpense = null;
+      saveSpend();
+      renderDays();
+      renderSpendBar();
+    }
+
+    function addExpense(btn) {
+      const form = btn.closest(".exp-form");
+      const day = btn.dataset.day;
+      const labelEl = form.querySelector(".exp-label");
+      const label = labelEl.value.trim();
+      const cat = form.querySelector(".exp-cat").value;
+      const amt = parseFloat(form.querySelector(".exp-amt").value);
+      const cur = form.querySelector(".exp-cur").value;
+      if (!label || isNaN(amt) || amt < 0) {
+        labelEl.focus();
+        return;
+      }
+      const cad = cur === "JPY" ? amt / FX_RATE : amt;
+      spendData.expenses[day] = [...dayExpenses(day), { id: String(Date.now()), label, cat, cad }];
+      saveSpend();
+      renderDays();
+      renderSpendBar();
+    }
+
+    function removeExpense(day, id) {
+      spendData.expenses[day] = dayExpenses(day).filter((e) => e.id !== id);
+      saveSpend();
+      renderDays();
+      renderSpendBar();
+    }
+
+    // Which day checklist is showing per day: "today" (default) or "prep"
+    const checkTabs = {};
+
+    // ---------- Done today checklist (per day) ----------
+    const DONE_TODAY = {
+      1: ["Dotonbori (optional evening stroll)", "Hozenji Yokocho (lantern-lit shrine lanes, optional)"],
+      2: ["Osaka Castle Park and its plum grove", "Shinsekai and Tsutenkaku Tower", "Janjan Yokocho", "Dotonbori", "Hozenji Yokocho"],
+      3: ["Kiyomizu-dera temple", "Ninenzaka and Sannenzaka lanes", "Yasaka Shrine", "Gion"],
+      4: ["Arashiyama Bamboo Grove", "Tenryu-ji temple garden", "Togetsukyo Bridge", "Nishiki Market (optional)", "Teramachi arcade (optional)"],
+      5: ["Todai-ji Great Buddha Hall", "Nara Park", "Kasuga Taisha shrine", "Naramachi"],
+      6: ["Fushimi Inari Taisha shrine", "Ameyoko (optional, evening)"],
+      7: ["Senso-ji temple", "Kaminarimon gate and Nakamise-dori", "Ueno Park", "Tokyo National Museum (or another museum)", "Ameyoko"],
+      8: ["Meiji Jingu shrine", "Harajuku and Omotesando", "Shibuya Crossing", "Shibuya Sky (if booked)"],
+      9: ["Yanaka Ginza", "Nezu Shrine", "Ueno museum or Ameyoko (optional)"],
+      10: ["No sightseeing today"]
+    };
+
+    function renderCheck(title, sub, items, prefix, day) {
+      const done = items.filter((_, idx) => !!dailyPrepChecked[`${prefix}${day}_${idx}`]).length;
+      return `
+        <div class="next-day-box ${prefix === "t" ? "done-box" : ""}">
+          <div class="next-day-head">
+            <span class="next-day-title">${title}<br /><small>${sub}</small></span>
+            <span class="next-day-count">${done} of ${items.length} done</span>
+          </div>
+          <div class="next-day-list">
+            ${items
+              .map((txt, idx) => {
+                const key = `${prefix}${day}_${idx}`;
+                const isDone = !!dailyPrepChecked[key];
+                return `
+                  <label class="next-prep-item ${isDone ? "done" : ""}" for="prep_${key}">
+                    <input type="checkbox" id="prep_${key}" data-prep-key="${key}" ${isDone ? "checked" : ""} />
+                    <span>${txt}</span>
+                  </label>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
     // ---------- Render: day cards ----------
     // In Quick Route, start a new line for each sentence. Route arrows (→) stay inline.
     function breakLines(text) {
@@ -2328,6 +3083,7 @@
         .map((d) => {
           const view = dayViews[d.day] || "flow";
           const restoHtml = renderResto(d);
+          const doneHtml = renderCheck("✅ Done today checklist", "Places to visit today", DONE_TODAY[d.day] || [], "t", d.day);
           const restoPins = (RESTO_DAY[d.day] || [])
             .map((r) => `<a class="map-link resto-pin" href="${gmapUrl(r.name + " " + r.area)}" target="_blank" rel="noopener">🍽 ${r.name}</a>`)
             .join("");
@@ -2378,7 +3134,7 @@
           const prepHtml = `
             <div class="next-day-box">
               <div class="next-day-head">
-                <span class="next-day-title">✓ ${d.nextDayPrep.label}</span>
+                <span class="next-day-title">🧳 Prep for tomorrow checklist<br /><small>${d.nextDayPrep.label}</small></span>
                 <span class="next-day-count">${donePrepCount} of ${prepItems.length} done</span>
               </div>
               <div class="next-day-list">
@@ -2398,6 +3154,15 @@
             </div>
           `;
 
+          const checkTab = checkTabs[d.day] || "today";
+          const checkHtml = `
+            <div class="check-switch" role="tablist" aria-label="Checklist for Day ${d.day}">
+              <button type="button" role="tab" aria-selected="${checkTab === "today"}" class="check-tab ${checkTab === "today" ? "active" : ""}" data-day="${d.day}" data-tab="today">✅ Done today</button>
+              <button type="button" role="tab" aria-selected="${checkTab === "prep"}" class="check-tab ${checkTab === "prep" ? "active" : ""}" data-day="${d.day}" data-tab="prep">🧳 Prep for tomorrow</button>
+            </div>
+            ${checkTab === "today" ? doneHtml : prepHtml}
+          `;
+
           return `
             <article class="day-card">
               <div class="day-top">
@@ -2415,13 +3180,15 @@
               ${view === "guide" ? renderExtras(d) : ""}
               ${view !== "fuji" ? renderHidden(d) : ""}
               ${view !== "fuji" ? restoHtml : ""}
-              ${prepHtml}
+              ${checkHtml}
+              ${renderSpend(d)}
               <div class="map-links">${mapHtml}${restoPins}</div>
             </article>
           `;
         })
         .join("");
 
+      renderSaveStatus();
       container.querySelectorAll("input[type='checkbox'][data-prep-key]").forEach((inp) => {
         inp.addEventListener("change", (e) => {
           const k = e.target.dataset.prepKey;
@@ -2520,6 +3287,7 @@
       const totalCount = TODOS.length;
       const doneCount = TODOS.filter((t) => !!checkedIds[t.id]).length;
       document.getElementById("todoProgress").textContent = `${doneCount} of ${totalCount} done`;
+      renderSaveStatus();
     }
 
     // ---------- Event listeners ----------
@@ -2537,6 +3305,66 @@
         btn.classList.add("active");
         renderDays();
       });
+    });
+
+    // Switch between "Done today" and "Prep for tomorrow" on a day card
+    document.getElementById("daysContainer").addEventListener("click", (e) => {
+      const tab = e.target.closest(".check-tab");
+      if (!tab) return;
+      checkTabs[tab.dataset.day] = tab.dataset.tab;
+      renderDays();
+    });
+
+    // Money tracker: add/remove expenses on day cards, save the hotel total
+    document.getElementById("daysContainer").addEventListener("click", (e) => {
+      const add = e.target.closest(".exp-add");
+      if (add) {
+        addExpense(add);
+        return;
+      }
+      const edit = e.target.closest(".exp-edit");
+      if (edit) {
+        editingExpense = `${edit.dataset.day}:${edit.dataset.id}`;
+        renderDays();
+        return;
+      }
+      const cancel = e.target.closest(".exp-cancel");
+      if (cancel) {
+        editingExpense = null;
+        renderDays();
+        return;
+      }
+      const save = e.target.closest(".exp-save");
+      if (save) {
+        saveExpenseEdit(save);
+        return;
+      }
+      const del = e.target.closest(".exp-del");
+      if (del) removeExpense(del.dataset.day, del.dataset.id);
+    });
+
+    document.getElementById("spendBar").addEventListener("click", (e) => {
+      if (e.target.id !== "saveHotelBtn") return;
+      const v = parseFloat(document.getElementById("hotelInput").value);
+      spendData.hotelCad = isNaN(v) || v < 0 ? null : v;
+      saveSpend();
+      renderSpendBar();
+    });
+
+    // Backup buttons live in the side menu
+    document.getElementById("sideNav").addEventListener("click", (e) => {
+      if (e.target.id === "exportBtn") {
+        exportBackup();
+      } else if (e.target.id === "importBtn") {
+        document.getElementById("importFile").click();
+      }
+    });
+
+    document.getElementById("sideNav").addEventListener("change", (e) => {
+      if (e.target.id !== "importFile") return;
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (file) importBackup(file);
     });
 
     // Per-day Quick Route / Day Details switch (event delegation: survives re-renders)
